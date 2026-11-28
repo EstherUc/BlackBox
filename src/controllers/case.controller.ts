@@ -26,7 +26,7 @@ export const getCase: RequestHandler<{id: string}> = async (req, res) => {  //le
 
     //comprobamos que el id existe y que tenga el formato de ObjectId que utiliza mongoDb
     if(!id || !mongoose.isObjectIdOrHexString(id)){
-        throw new HttpError(400, "El identificador del caso no es valido");
+        throw new HttpError(400, "El identificador del caso no es válido");
     }
 
     const caseData = await getCaseById(id);

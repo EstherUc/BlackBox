@@ -148,7 +148,7 @@ describe("API de casos", () => {
             const response = await request(app).get(`/api/cases/${id}`);
 
             expect(response.status).toBe(404);
-            expect(response.body.error).toBe("El caso no existe");
+            expect(response.body.error).toBe("Caso no encontrado");
             expect(getCaseById).toHaveBeenCalledWith(id);
         });
 
