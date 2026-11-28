@@ -8,7 +8,7 @@ import caseRouter from "./case.routes.ts";
 const router = Router();
 
 //ruta para comprobar que la API responde
-router.get("/health", (req: Request, res: Response): void => {
+router.get("/health", (req: Request, res: Response) => {
   res.json({ message: "La API está funcionando" });
 });
 
