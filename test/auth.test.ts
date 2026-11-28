@@ -263,6 +263,22 @@ describe("Autenticación", () => {
         });
 
 
+        it("rechaza el acceso con un token Bearer incorrecto", async () => {
+            // Enviamos un token inventado en la cabecera Authorization.
+            const response = await request(app)
+                .get("/api/auth/me")
+                .set("Authorization", "Bearer token_inventado");
+        
+            // El servidor debe rechazar el token con un error 401.
+            expect(response.status).toBe(401);
+            expect(response.body.error).toBe("Token no válido o caducado");
+        
+            // Si el token no es válido, no debemos consultar al usuario en MongoDB.
+            expect(getUserById).not.toHaveBeenCalled();
+        });
+
+
+
         it("rechaza un JWT firmado con un secreto diferente", async () => {
             const token = jwt.sign({
                 userId: "507f1f77bcf86cd799439011",
