@@ -232,6 +232,37 @@ describe("Autenticación", () => {
             expect(response.body.data).not.toHaveProperty("passwordHash");
         });
 
+
+        it("permite consultar el perfil con un token Bearer válido", async () => {
+            // Creamos un usuario de prueba sin guardarlo en MongoDB.
+            const user = await createTestUser();
+        
+            // Simulamos que el repositorio encuentra al usuario.
+            vi.mocked(getUserById).mockResolvedValue(user);
+        
+            // Creamos un JWT válido con los datos del usuario.
+            const token = jwt.sign({
+                userId: user._id.toString(),
+                username: user.username,
+                role: user.role
+            }, env.JWT_SECRET, { expiresIn: "1h" });
+        
+            // Enviamos el JWT por Authorization, sin utilizar cookies.
+            const response = await request(app)
+                .get("/api/auth/me")
+                .set("Authorization", `Bearer ${token}`);
+        
+            // Comprobamos que se permite acceder al perfil.
+            expect(response.status).toBe(200);
+        
+            // Comprobamos que se ha buscado al usuario correcto.
+            expect(getUserById).toHaveBeenCalledWith(user._id.toString());
+        
+            // Comprobamos que devuelve los datos del usuario.
+            expect(response.body.data.username).toBe("laura");
+        });
+
+
         it("rechaza un JWT firmado con un secreto diferente", async () => {
             const token = jwt.sign({
                 userId: "507f1f77bcf86cd799439011",
