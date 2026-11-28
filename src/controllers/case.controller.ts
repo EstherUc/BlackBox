@@ -1,6 +1,6 @@
 import type { RequestHandler } from "express";
 import { getAllCases, getCaseById } from "../repositories/case.repository.ts";
-import mongoose, { isObjectIdOrHexString } from "mongoose";
+import mongoose from "mongoose";
 import { HttpError } from "../utils/HttpError.ts";
 
 

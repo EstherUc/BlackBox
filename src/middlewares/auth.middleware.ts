@@ -20,7 +20,7 @@ const getToken = (req: Request): string | undefined => {
 };
 
 
-//comprueba el JWT que el navegador envía en la cookie "token".
+//comprueba el JWT recibido por Authorization o por cookie
 //si es válido, deja los datos del usuario en req.user para la siguiente función.
 export const isAuthenticated: RequestHandler = (req, _res, next) => {
     const token = getToken(req); //Buscamos el token en Authorization o en la cookie
