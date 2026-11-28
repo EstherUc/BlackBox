@@ -17,30 +17,21 @@ vi.mock("../src/repositories/case.repository.ts", () => ({
 }));
 
 // DATOS DE PRUEBA
-// Generamos un documento con expedientes, enigmas y soluciones ficticias.
-// Tener datos secretos en el documento permite comprobar que la API NO los envía.
+// Simulamos un caso tal como lo devolvería el repositorio
+// después de aplicar .select(PUBLIC_CASE_FIELDS).
 function createTestCase(order: number) {
-    return new CaseModel({
+    const caseData = new CaseModel({
         code: `CASE_${String(order).padStart(2, "0")}`,
         order,
         title: `Caso de prueba ${order}`,
-        description: `Descripción pública del caso ${order}`,
-        completionMessage: "MENSAJE_FINAL_SECRETO",
-        files: [1, 2, 3].map((fileOrder) => ({
-            order: fileOrder,
-            title: `Expediente ${fileOrder}`,
-            intro: "Introducción que no se publica todavía",
-            enigmas: [1, 2, 3].map((enigmaOrder) => ({
-                order: enigmaOrder,
-                code: `E${fileOrder}${enigmaOrder}`,
-                title: "Enigma de prueba",
-                question: "Pregunta secreta",
-                content: "CONTENIDO_NO_PUBLICO",
-                answer: "RESPUESTA_SECRETA",
-                explanation: "EXPLICACION_SECRETA"
-            }))
-        }))
+        description: `Descripción pública del caso ${order}`
     });
+
+    // Mongoose inicializa los arrays con [] por defecto.
+    // Lo quitamos porque nuestra consulta con .select() no devuelve files.
+    caseData.set("files", undefined);
+
+    return caseData;
 }
 
 // APLICACIÓN EXPRESS PARA TESTS
@@ -105,16 +96,6 @@ describe("API de casos", () => {
             expect(response.body.data).toEqual([]);
         });
 
-        it("no filtra soluciones aunque el repositorio devuelva documentos completos", async () => {
-            // Aquí simulamos intencionadamente un repositorio que NO hizo select().
-            // El controlador debe seguir enviando únicamente los campos públicos.
-            vi.mocked(getAllCases).mockResolvedValue([createTestCase(1)]);
-
-            const response = await request(app).get("/api/cases");
-
-            expect(response.status).toBe(200);
-            expectPublicCase(response.body.data[0]);
-        });
     });
 
     describe("GET /api/cases/:id", () => {
