@@ -1,8 +1,8 @@
 import type { RequestHandler } from "express";
 import mongoose from "mongoose";
-import { getSessionById, getActiveSession, getLastSession, getCompletedSession, createSession } from "../repositories/session.repository.ts";
+import { getSessionById, getActiveSession, getLastSession, getCompletedSession, createSession, saveSession } from "../repositories/session.repository.ts";
 import { HttpError } from "../utils/HttpError.ts";
-import { getCaseById, getCaseByOrder, getCaseForGameById } from "../repositories/case.repository.ts";
+import { getCaseById, getCaseByOrder, getCaseForGameById, getCaseWithAnswersById } from "../repositories/case.repository.ts";
 
 
 
@@ -164,6 +164,127 @@ export const getCurrentEnigma: RequestHandler<{id: string}> = async (req,res) =>
                                 content: currentEnigma.content
                             }
                         }
+    });
+
+};
+
+
+//GESTIONAR LAS RESPUESTAS DE LOS ENIGMAS
+
+//Datos que esperamos recibir cuando el jugador responde un enigma.
+interface AnswerBody {
+    answer?: unknown;
+}
+
+/**
+ * Comprueba la respuesta del usuario al enigma actual
+ * POST /api/sessions/:id/answer
+ */
+export const submitAnswer: RequestHandler<{id: string}, unknown, AnswerBody> = async (req,res) => {
+
+    if(!req.user){  //comprobamos que el usuario haya iniciado sesión
+        throw new HttpError(401, "No has iniciado sesión");
+    }
+
+    const id = req.params.id;
+    const { answer } = req.body ?? {}; //si llega una petición sin body evitamos que falle la desestructuración con ?? {} y se responderá con un 400 de validación.
+
+    if(!id || !mongoose.isObjectIdOrHexString(id)){ //comprobamos el id de la partida que llega por parámetro
+        throw new HttpError(400, "El identificador de la partida no es válido");
+    }
+
+    if(typeof answer !== "string" || answer.trim() === ""){ //comprobamos que la respuesta sea un string no vacío
+        throw new HttpError(400, "Debes enviar una respuesta válida");
+    }
+
+    const session = await getSessionById(id); //buscamos la partida por su id
+
+    if(!session || session.userId.toString() !== req.user.userId){ //si no existe o pertenece a otro usuario, no se puede consultar
+        throw new HttpError(404, "Partida no encontrada");
+    }
+
+    if (session.status !== "active") { //solo se pueden responder enigmas de las partidas activas 
+        throw new HttpError(409, "La partida ya ha terminado");
+    }
+    
+    const caseData = await getCaseWithAnswersById(session.caseId.toString()); //obtenemos el caso con las respuestas para poder comprobarlas
+
+    if (!caseData) {
+        throw new HttpError(404, "Caso no encontrado");
+    }
+
+    const currentFile = caseData.files.find( file => file.order === session.currentFile );  //busacamos el expediente actual de la partida. En el que está el usuario
+
+    if (!currentFile) {
+        throw new HttpError(500, "No se ha podido cargar el expediente actual");
+    }
+
+    const currentEnigma = currentFile.enigmas.find( enigma => enigma.order === session.currentEnigma ); //buscamos el enigma actual dentro de ese expediente. Que es el enigma que está resolviendo el usuario
+
+    if (!currentEnigma) {
+        throw new HttpError(500, "No se ha podido cargar el enigma actual");
+    }
+
+    //COMPARAR LAS RESPUESTAS Y DESCONTAR VIDAS SI ES NECESARIO
+
+    if(typeof currentEnigma.answer !== "string"){ //comprobamos que la respuesta del enigma sea un string
+        throw new HttpError(500, "No se ha podido cargar la respuesta del enigma");
+    }
+
+    const normalizeAnswer = (value: string) => value.trim().toLowerCase(); //función para normalizar las respuestas, quitando espacios y pasando a minúsculas
+
+    const playerAnswer = normalizeAnswer(answer);
+    const correctAnswer = normalizeAnswer(currentEnigma.answer);
+
+    if(playerAnswer !== correctAnswer){ //si la RESPUESTA es INCORRECTA restamos una vida
+        session.remainingLives -= 1;
+
+        if(session.remainingLives === 0){ //si se queda sin vidas la partida se termina
+            session.status = "failed";
+            session.finishedAt = new Date();
+        }
+    
+
+        await saveSession(session); //guardamos los cambios en la partida
+
+        res.status(200).json({
+            data: {
+                correct: false,
+                remainingLives: session.remainingLives,
+                status: session.status
+            }
+        });
+
+        return;
+    }
+
+    //si la RESPUESTA es CORRECTA: avanzamos en el juego
+
+    if(session.currentEnigma < currentFile.enigmas.length){ //si no es el último enigma del expediente, avanzamos al siguiente enigma
+        session.currentEnigma += 1;
+    } else if(session.currentFile < caseData.files.length){ //si es el último enigma del expediente, pero no es el último expediente, avanzamos al siguiente expediente
+        session.currentFile += 1;
+        session.currentEnigma = 1; //el primer enigma del siguiente expediente es el nº 1
+    } else { //si es el último enigma del último expediente, el usuario ha completado el caso
+        session.status = "completed";
+        session.finishedAt = new Date();
+
+        if(session.attempt === 1){ //solo se consigue puntos al completar el primer intento
+            session.pointsEarned = session.remainingLives;
+        }
+    }
+
+    await saveSession(session); //guardamos los cambios en la partida
+
+    res.status(200).json({
+        data: {
+            correct: true,
+            remainingLives: session.remainingLives,
+            currentFile: session.currentFile,
+            currentEnigma: session.currentEnigma,
+            status: session.status,
+            pointsEarned: session.pointsEarned
+        }
     });
 
 };
