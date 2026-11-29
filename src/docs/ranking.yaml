@@ -1,0 +1,17 @@
+paths:
+  /api/ranking:
+    get:
+      tags:
+      - Ranking
+      summary: Consultar clasificación pública
+      description: 'Cuenta exclusivamente los primeros intentos completados. Agrupa por jugador, suma pointsEarned, excluye administradores y jugadores sin primeros intentos completados. Orden: más puntos, más casos completados, nombre alfabético.'
+      security: []
+      responses:
+        '200':
+          description: Ranking ordenado. Puede ser un array vacío.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RankingResponse'
+        '500':
+          $ref: '#/components/responses/InternalError'

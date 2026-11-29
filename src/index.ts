@@ -4,7 +4,7 @@ import cors from "cors";
 import connectDB from "./config/dbMongo.ts";
 import cookieParser from "cookie-parser";
 import router from "./routes/router.ts";
-// import { swaggerUi, swaggerSpec } from "./config/swagger.ts";
+import { swaggerUi, swaggerSpec } from "./config/swagger.ts";
 import { notFound, errorHandler } from "./middlewares/error.middleware.ts";
 
 //creamos la aplicación Express.
@@ -23,7 +23,7 @@ app.use(cookieParser()); //rellena req.cookies
 app.use("/api", router);
 
 // Documentación interactiva de Swagger.
-// app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 // Los middlewares de errores (siempre van después de las rutas)
 app.use(notFound);    // Si ninguna ruta responde, devuelve un error 404.

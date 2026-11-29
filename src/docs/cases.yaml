@@ -1,0 +1,39 @@
+paths:
+  /api/cases:
+    get:
+      tags:
+      - Casos
+      summary: Listar casos disponibles
+      description: Devuelve los casos públicos ordenados por order. No incluye expedientes ni soluciones.
+      security: []
+      responses:
+        '200':
+          description: Listado de casos.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CasesResponse'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /api/cases/{id}:
+    get:
+      tags:
+      - Casos
+      summary: Consultar la ficha pública de un caso
+      description: Devuelve _id, code, order, title y description. Las respuestas y explicaciones nunca se exponen aquí.
+      security: []
+      parameters:
+      - $ref: '#/components/parameters/CaseId'
+      responses:
+        '200':
+          description: Ficha pública del caso.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaseResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'

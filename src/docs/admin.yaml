@@ -1,0 +1,195 @@
+paths:
+  /api/admin/sessions:
+    get:
+      tags:
+      - Administración
+      summary: Consultar todas las partidas
+      description: Exclusivo de administradores. Muestra todas las partidas ordenadas desde la más reciente.
+      responses:
+        '200':
+          description: Listado administrativo de partidas.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionsResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /api/admin/cases:
+    post:
+      tags:
+      - Administración
+      summary: Crear un caso completo
+      description: Exclusivo de administradores. El orden debe ser exactamente último caso + 1. Es obligatorio crear tres expedientes con tres enigmas ordenados en cada uno. Incluye answer y explanation. El ejemplo CASE_07 es temporal y solo sirve cuando el último caso existente es CASE_06.
+      requestBody:
+        required: true
+        description: Caso completo con tres expedientes y nueve enigmas.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCaseBody'
+            example:
+              code: CASE_07
+              order: 7
+              title: El eco del sistema
+              description: Caso temporal creado para probar la administración de BLACKBOX en Postman.
+              completionMessage: Has resuelto el caso temporal de prueba.
+              files:
+              - order: 1
+                title: La primera pista
+                intro: Una señal desconocida aparece en el sistema.
+                enigmas:
+                - order: 1
+                  code: C07_F1_E1
+                  title: Señal inicial
+                  question: ¿Qué palabra aparece en la primera transmisión?
+                  content: 'El mensaje recibido dice: ECO.'
+                  answer: eco
+                  explanation: La transmisión mostraba la palabra ECO.
+                - order: 2
+                  code: C07_F1_E2
+                  title: La brújula
+                  question: ¿Qué dirección indica el mensaje?
+                  content: 'La nota encontrada dice: NORTE.'
+                  answer: norte
+                  explanation: La nota señala el norte.
+                - order: 3
+                  code: C07_F1_E3
+                  title: Código de acceso
+                  question: ¿Cuál es el número del acceso?
+                  content: En la pantalla aparece el número 7.
+                  answer: '7'
+                  explanation: El acceso está marcado con el número 7.
+              - order: 2
+                title: La sala oculta
+                intro: El equipo encuentra una sala que no figura en los planos.
+                enigmas:
+                - order: 1
+                  code: C07_F2_E1
+                  title: Color de alarma
+                  question: ¿De qué color es la alarma?
+                  content: El piloto de alarma está iluminado en rojo.
+                  answer: rojo
+                  explanation: El piloto de la alarma es rojo.
+                - order: 2
+                  code: C07_F2_E2
+                  title: Nombre del servidor
+                  question: ¿Cómo se llama el servidor?
+                  content: En la etiqueta del equipo se lee ATLAS.
+                  answer: atlas
+                  explanation: El nombre ATLAS aparece en la etiqueta.
+                - order: 3
+                  code: C07_F2_E3
+                  title: Última cifra
+                  question: ¿Cuál es la última cifra de la clave?
+                  content: La clave parcial termina en 4.
+                  answer: '4'
+                  explanation: La última cifra de la clave es 4.
+              - order: 3
+                title: El cierre
+                intro: Queda una última puerta antes de resolver el misterio.
+                enigmas:
+                - order: 1
+                  code: C07_F3_E1
+                  title: Archivo principal
+                  question: ¿Cuál es el nombre del archivo?
+                  content: El sistema muestra el archivo NEXO.
+                  answer: nexo
+                  explanation: El archivo se llama NEXO.
+                - order: 2
+                  code: C07_F3_E2
+                  title: Palabra de control
+                  question: ¿Qué palabra activa el control?
+                  content: La consola solicita escribir LUZ.
+                  answer: luz
+                  explanation: La consola solicita la palabra LUZ.
+                - order: 3
+                  code: C07_F3_E3
+                  title: Salida final
+                  question: ¿Qué palabra abre la salida?
+                  content: 'Junto a la puerta hay un cartel: SALIDA.'
+                  answer: salida
+                  explanation: El cartel de la puerta indica SALIDA.
+      responses:
+        '201':
+          description: Caso creado con todas sus soluciones.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminCaseResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /api/admin/cases/{id}:
+    patch:
+      tags:
+      - Administración
+      summary: Modificar un caso
+      description: Exclusivo de administradores. Permite code, title, description, completionMessage o files. Nunca se permite cambiar order. Si hay partidas asociadas, no se permite modificar code ni files. Para cambiar files se envían los tres expedientes completos. La respuesta incluye soluciones.
+      parameters:
+      - $ref: '#/components/parameters/CaseId'
+      requestBody:
+        required: true
+        description: Datos enviados en formato JSON.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCaseBody'
+            example:
+              title: El eco del sistema - Modificado
+              description: Actualizado desde Swagger UI.
+      responses:
+        '200':
+          description: Caso modificado con soluciones.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminCaseResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    delete:
+      tags:
+      - Administración
+      summary: Eliminar el último caso sin partidas
+      description: 'Exclusivo de administradores. Solo puede borrarse el caso de mayor order y si no tiene ninguna partida asociada. La respuesta devuelve el documento eliminado completo. Atención: esta operación modifica la base de datos.'
+      parameters:
+      - $ref: '#/components/parameters/CaseId'
+      responses:
+        '200':
+          description: Caso eliminado con sus soluciones.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminCaseResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'

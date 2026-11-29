@@ -1,0 +1,113 @@
+paths:
+  /api/sessions:
+    post:
+      tags:
+      - Partidas
+      summary: Iniciar una partida
+      description: Requiere autenticación. Empieza con 6 vidas. No puede haber otra partida activa para el mismo caso. A partir del caso 2 hay que haber completado el anterior; un reintento no vuelve a puntuar.
+      requestBody:
+        required: true
+        description: Datos enviados en formato JSON.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StartSessionBody'
+      responses:
+        '201':
+          description: Partida iniciada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /api/sessions/{id}:
+    get:
+      tags:
+      - Partidas
+      summary: Consultar el estado de mi partida
+      description: Solo el propietario puede consultar su partida. Si pertenece a otro usuario se responde 404 para no revelar su existencia.
+      parameters:
+      - $ref: '#/components/parameters/SessionId'
+      responses:
+        '200':
+          description: Estado de la partida.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /api/sessions/{id}/enigma:
+    get:
+      tags:
+      - Partidas
+      summary: Consultar el enigma actual
+      description: Solo se muestra el expediente y enigma actual de una partida activa, nunca answer ni explanation. Una partida terminada devuelve 409.
+      parameters:
+      - $ref: '#/components/parameters/SessionId'
+      responses:
+        '200':
+          description: Enigma actual sin soluciones.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentEnigmaResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /api/sessions/{id}/answer:
+    post:
+      tags:
+      - Partidas
+      summary: Responder al enigma actual
+      description: 'Compara la respuesta ignorando mayúsculas y espacios al inicio/final. Respuesta errónea: resta una vida y puede finalizar la partida como failed. Respuesta correcta: avanza al siguiente enigma, expediente o completa el caso. Solo el primer intento completado gana puntos.'
+      parameters:
+      - $ref: '#/components/parameters/SessionId'
+      requestBody:
+        required: true
+        description: Datos enviados en formato JSON.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnswerBody'
+      responses:
+        '200':
+          description: 'Resultado de la respuesta: correcto o incorrecto.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnswerResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'

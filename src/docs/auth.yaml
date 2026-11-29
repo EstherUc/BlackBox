@@ -1,0 +1,96 @@
+paths:
+  /api/auth/register:
+    post:
+      tags:
+      - Autenticación
+      summary: Registrar un jugador
+      description: Crea una cuenta con rol user. La contraseña se guarda como hash y nunca se devuelve. No acepta autoconcederse el rol admin.
+      security: []
+      requestBody:
+        required: true
+        description: Datos enviados en formato JSON.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterBody'
+      responses:
+        '201':
+          description: Usuario registrado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /api/auth/login:
+    post:
+      tags:
+      - Autenticación
+      summary: Iniciar sesión
+      description: Valida las credenciales y envía el JWT en una cookie HttpOnly llamada token. El token no aparece en el cuerpo JSON. Al probar esta operación desde /docs, el navegador conservará la cookie para las siguientes peticiones.
+      security: []
+      requestBody:
+        required: true
+        description: Datos enviados en formato JSON.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginBody'
+      responses:
+        '200':
+          description: Login correcto; se devuelve el perfil público.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+          headers:
+            Set-Cookie:
+              description: Cookie HttpOnly token con JWT, duración 24 h, SameSite=Strict.
+              schema:
+                type: string
+                example: token=<jwt>; Path=/; HttpOnly; SameSite=Strict
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /api/auth/logout:
+    post:
+      tags:
+      - Autenticación
+      summary: Cerrar sesión de la cookie
+      description: Elimina la cookie token del navegador. La ruta no exige sesión iniciada y no revoca los JWT que ya se hayan emitido como Bearer.
+      security: []
+      responses:
+        '200':
+          description: Cookie eliminada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LogoutResponse'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /api/auth/me:
+    get:
+      tags:
+      - Autenticación
+      summary: Consultar mi perfil
+      description: Requiere JWT válido por cookie o cabecera Bearer. Devuelve el usuario autenticado, sin passwordHash.
+      responses:
+        '200':
+          description: Perfil del usuario autenticado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'

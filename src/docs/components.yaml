@@ -1,0 +1,690 @@
+# Componentes reutilizables de OpenAPI.
+# Sin anclas YAML (&... o *...): swagger-jsdoc 6.x omite los documentos que las definen.
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: token
+      description: JWT guardado en cookie HttpOnly al iniciar sesión. Swagger UI lo envía automáticamente si se usa desde
+        el mismo servidor.
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: 'Alternativa a la cookie: enviar Authorization: Bearer <JWT>. Si existen cabecera y cookie, la API prioriza
+        la cabecera.'
+  parameters:
+    CaseId:
+      name: id
+      in: path
+      required: true
+      description: _id de MongoDB del caso.
+      schema:
+        type: string
+        pattern: ^[0-9a-fA-F]{24}$
+        description: Identificador ObjectId de MongoDB.
+        example: 507f1f77bcf86cd799439011
+    SessionId:
+      name: id
+      in: path
+      required: true
+      description: _id de MongoDB de la partida.
+      schema:
+        type: string
+        pattern: ^[0-9a-fA-F]{24}$
+        description: Identificador ObjectId de MongoDB.
+        example: 507f1f77bcf86cd799439011
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          description: Mensaje de error en español.
+        details:
+          type: object
+          description: Errores de validación por campo (solo en ciertas validaciones de Mongoose).
+          additionalProperties:
+            type: string
+      required:
+      - error
+    HealthResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          example: La API está funcionando
+      required:
+      - message
+    User:
+      type: object
+      properties:
+        _id:
+          type: string
+          pattern: ^[0-9a-fA-F]{24}$
+          description: Identificador ObjectId de MongoDB.
+          example: 507f1f77bcf86cd799439011
+        username:
+          type: string
+          description: Nombre público del usuario.
+          minLength: 3
+          maxLength: 15
+          example: jugadora
+        email:
+          type: string
+          description: Correo del usuario. Solo se muestra en respuestas de autenticación.
+          format: email
+          example: jugadora@ejemplo.com
+        role:
+          type: string
+          enum:
+          - user
+          - admin
+          example: user
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+      - _id
+      - username
+      - email
+      - role
+    UserResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/User'
+      required:
+      - data
+    RegisterBody:
+      type: object
+      properties:
+        username:
+          type: string
+          minLength: 3
+          maxLength: 15
+          example: nueva_jugadora
+        email:
+          type: string
+          format: email
+          example: nueva@ejemplo.com
+        password:
+          type: string
+          format: password
+          minLength: 8
+          description: Mínimo 8 caracteres, una mayúscula, una minúscula, un número y un símbolo.
+          example: Ejemplo123!
+        passwordRepeat:
+          type: string
+          format: password
+          description: Debe coincidir con password.
+          example: Ejemplo123!
+      required:
+      - username
+      - email
+      - password
+      - passwordRepeat
+    LoginBody:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          example: jugadora@ejemplo.com
+        password:
+          type: string
+          format: password
+          example: Ejemplo123!
+      required:
+      - email
+      - password
+    LogoutResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          example: Sesión cerrada
+      required:
+      - message
+    CaseSummary:
+      type: object
+      properties:
+        _id:
+          type: string
+          pattern: ^[0-9a-fA-F]{24}$
+          description: Identificador ObjectId de MongoDB.
+          example: 507f1f77bcf86cd799439011
+        code:
+          type: string
+          example: CASE_01
+        order:
+          type: integer
+          minimum: 1
+          example: 1
+        title:
+          type: string
+          example: Caso de ejemplo
+        description:
+          type: string
+          example: Descripción pública del caso.
+      required:
+      - _id
+      - code
+      - order
+      - title
+      - description
+      description: Ficha pública. No incluye expedientes, enigmas ni soluciones.
+    CasesResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/CaseSummary'
+      required:
+      - data
+    CaseResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/CaseSummary'
+      required:
+      - data
+    AdminEnigma:
+      type: object
+      properties:
+        order:
+          type: integer
+          minimum: 1
+          maximum: 3
+          example: 1
+        code:
+          type: string
+          maxLength: 30
+          example: C07_F1_E1
+        title:
+          type: string
+          maxLength: 100
+          example: Primera señal
+        question:
+          type: string
+          maxLength: 500
+          example: ¿Qué palabra aparece en el registro?
+        content:
+          type: string
+          maxLength: 10000
+          example: 'Registro del sistema: ECHO'
+        answer:
+          type: string
+          maxLength: 500
+          example: ECHO
+        explanation:
+          type: string
+          maxLength: 4000
+          example: La palabra aparece después de los dos puntos.
+      required:
+      - order
+      - code
+      - title
+      - question
+      - content
+      - answer
+      - explanation
+      description: Enigma completo. answer y explanation solo se devuelven en rutas administrativas.
+    AdminFile:
+      type: object
+      properties:
+        order:
+          type: integer
+          minimum: 1
+          maximum: 3
+          example: 1
+        title:
+          type: string
+          maxLength: 100
+        intro:
+          type: string
+          maxLength: 3000
+        enigmas:
+          type: array
+          minItems: 3
+          maxItems: 3
+          items:
+            $ref: '#/components/schemas/AdminEnigma'
+      required:
+      - order
+      - title
+      - intro
+      - enigmas
+    CreateCaseBody:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 30
+          example: CASE_07
+        order:
+          type: integer
+          minimum: 1
+          example: 7
+          description: Debe ser el orden del último caso + 1.
+        title:
+          type: string
+          maxLength: 100
+          example: El eco del sistema
+        description:
+          type: string
+          maxLength: 4000
+          example: Caso de prueba para administración.
+        completionMessage:
+          type: string
+          maxLength: 3000
+          example: Has resuelto el caso.
+        files:
+          type: array
+          minItems: 3
+          maxItems: 3
+          items:
+            $ref: '#/components/schemas/AdminFile'
+      required:
+      - code
+      - order
+      - title
+      - description
+      - completionMessage
+      - files
+      description: 'Caso completo: exactamente tres expedientes con tres enigmas ordenados por expediente. Cada enigma incluye
+        answer y explanation.'
+    UpdateCaseBody:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 30
+          example: CASE_07
+        title:
+          type: string
+          maxLength: 100
+          example: El eco del sistema
+        description:
+          type: string
+          maxLength: 4000
+          example: Caso de prueba para administración.
+        completionMessage:
+          type: string
+          maxLength: 3000
+          example: Has resuelto el caso.
+        files:
+          type: array
+          minItems: 3
+          maxItems: 3
+          items:
+            $ref: '#/components/schemas/AdminFile'
+      minProperties: 1
+      description: Actualización parcial. order está prohibido. Si ya hay partidas, no se puede actualizar code ni files.
+        Para sustituir files hay que enviar la estructura completa 3x3.
+    AdminCase:
+      type: object
+      properties:
+        _id:
+          type: string
+          pattern: ^[0-9a-fA-F]{24}$
+          description: Identificador ObjectId de MongoDB.
+          example: 507f1f77bcf86cd799439011
+        code:
+          type: string
+          maxLength: 30
+          example: CASE_07
+        order:
+          type: integer
+          minimum: 1
+          example: 7
+          description: Debe ser el orden del último caso + 1.
+        title:
+          type: string
+          maxLength: 100
+          example: El eco del sistema
+        description:
+          type: string
+          maxLength: 4000
+          example: Caso de prueba para administración.
+        completionMessage:
+          type: string
+          maxLength: 3000
+          example: Has resuelto el caso.
+        files:
+          type: array
+          minItems: 3
+          maxItems: 3
+          items:
+            $ref: '#/components/schemas/AdminFile'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+      - _id
+      - code
+      - order
+      - title
+      - description
+      - completionMessage
+      - files
+      description: Caso administrativo completo, con respuestas y explicaciones.
+    AdminCaseResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/AdminCase'
+      required:
+      - data
+    Session:
+      type: object
+      properties:
+        _id:
+          type: string
+          pattern: ^[0-9a-fA-F]{24}$
+          description: Identificador ObjectId de MongoDB.
+          example: 507f1f77bcf86cd799439011
+        userId:
+          type: string
+          pattern: ^[0-9a-fA-F]{24}$
+          description: Identificador ObjectId de MongoDB.
+          example: 507f1f77bcf86cd799439011
+        caseId:
+          type: string
+          pattern: ^[0-9a-fA-F]{24}$
+          description: Identificador ObjectId de MongoDB.
+          example: 507f1f77bcf86cd799439011
+        attempt:
+          type: integer
+          minimum: 1
+          example: 1
+        currentFile:
+          type: integer
+          minimum: 1
+          maximum: 3
+          example: 1
+        currentEnigma:
+          type: integer
+          minimum: 1
+          maximum: 3
+          example: 1
+        remainingLives:
+          type: integer
+          minimum: 0
+          maximum: 6
+          example: 6
+        status:
+          type: string
+          enum:
+          - active
+          - completed
+          - failed
+          example: active
+        pointsEarned:
+          type: integer
+          minimum: 0
+          maximum: 6
+          example: 0
+        finishedAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: Fecha de finalización, null mientras la partida esté activa.
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+      - _id
+      - userId
+      - caseId
+      - attempt
+      - currentFile
+      - currentEnigma
+      - remainingLives
+      - status
+      - pointsEarned
+      description: Un intento de un jugador en un caso. Solo puntúa el primer intento completado.
+    SessionResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/Session'
+      required:
+      - data
+    SessionsResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Session'
+      required:
+      - data
+    StartSessionBody:
+      type: object
+      properties:
+        caseId:
+          type: string
+          pattern: ^[0-9a-fA-F]{24}$
+          description: Identificador ObjectId de MongoDB.
+          example: 507f1f77bcf86cd799439011
+      required:
+      - caseId
+    CurrentEnigma:
+      type: object
+      properties:
+        sessionId:
+          type: string
+          pattern: ^[0-9a-fA-F]{24}$
+          description: Identificador ObjectId de MongoDB.
+          example: 507f1f77bcf86cd799439011
+        remainingLives:
+          type: integer
+          minimum: 0
+          maximum: 6
+          example: 6
+        caseTitle:
+          type: string
+          example: Caso de ejemplo
+        file:
+          type: object
+          properties:
+            order:
+              type: integer
+              example: 1
+            title:
+              type: string
+            intro:
+              type: string
+          required:
+          - order
+          - title
+          - intro
+        enigma:
+          type: object
+          properties:
+            order:
+              type: integer
+              example: 1
+            code:
+              type: string
+            title:
+              type: string
+            question:
+              type: string
+            content:
+              type: string
+          required:
+          - order
+          - code
+          - title
+          - question
+          - content
+      required:
+      - sessionId
+      - remainingLives
+      - caseTitle
+      - file
+      - enigma
+      description: Solo incluye el expediente y enigma actuales; nunca contiene answer ni explanation.
+    CurrentEnigmaResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/CurrentEnigma'
+      required:
+      - data
+    AnswerBody:
+      type: object
+      properties:
+        answer:
+          type: string
+          minLength: 1
+          description: Se eliminan espacios iniciales/finales y se ignoran mayúsculas/minúsculas.
+          example: ECHO
+      required:
+      - answer
+    AnswerCorrect:
+      type: object
+      properties:
+        correct:
+          type: boolean
+          enum:
+          - true
+        remainingLives:
+          type: integer
+          minimum: 0
+          maximum: 6
+        currentFile:
+          type: integer
+          minimum: 1
+          maximum: 3
+        currentEnigma:
+          type: integer
+          minimum: 1
+          maximum: 3
+        status:
+          type: string
+          enum:
+          - active
+          - completed
+        pointsEarned:
+          type: integer
+          minimum: 0
+          maximum: 6
+      required:
+      - correct
+      - remainingLives
+      - currentFile
+      - currentEnigma
+      - status
+      - pointsEarned
+    AnswerIncorrect:
+      type: object
+      properties:
+        correct:
+          type: boolean
+          enum:
+          - false
+        remainingLives:
+          type: integer
+          minimum: 0
+          maximum: 6
+        status:
+          type: string
+          enum:
+          - active
+          - failed
+      required:
+      - correct
+      - remainingLives
+      - status
+    AnswerResponse:
+      type: object
+      properties:
+        data:
+          oneOf:
+          - $ref: '#/components/schemas/AnswerCorrect'
+          - $ref: '#/components/schemas/AnswerIncorrect'
+      required:
+      - data
+    RankingPlayer:
+      type: object
+      properties:
+        position:
+          type: integer
+          minimum: 1
+          example: 1
+        username:
+          type: string
+          example: sofia
+        totalPoints:
+          type: integer
+          minimum: 1
+          example: 26
+        completedCases:
+          type: integer
+          minimum: 1
+          example: 6
+      required:
+      - position
+      - username
+      - totalPoints
+      - completedCases
+    RankingResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/RankingPlayer'
+      required:
+      - data
+  responses:
+    BadRequest:
+      description: Datos, cuerpo JSON o identificador incorrecto (400).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Unauthorized:
+      description: Falta autenticación o el token es inválido/caducado (401).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Forbidden:
+      description: El usuario no tiene permisos o el caso está bloqueado (403).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: No existe el recurso o no pertenece al usuario autenticado (404).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Conflict:
+      description: El recurso está duplicado, existe una partida activa o se incumple una restricción del juego (409).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    InternalError:
+      description: Error interno inesperado. No se muestran detalles privados (500).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'

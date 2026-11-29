@@ -1,0 +1,17 @@
+paths:
+  /api/health:
+    get:
+      tags:
+      - General
+      summary: Comprobar el estado de la API
+      description: Ruta pública para comprobar que la API responde.
+      security: []
+      responses:
+        '200':
+          description: La API está funcionando.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        '500':
+          $ref: '#/components/responses/InternalError'
