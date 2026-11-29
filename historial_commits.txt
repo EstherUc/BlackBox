@@ -1,0 +1,873 @@
+commit c63e8b4f990e3931c50cf1866b73bc66c88f3f9c
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-20 12:44:02 +0100
+
+    Initial commit
+
+ .gitignore | 157 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ LICENSE    |  21 +++++++++
+ README.md  |   1 +
+ 3 files changed, 179 insertions(+)
+
+commit 39582b89e12f609c9877010353cff26753b8aeb3
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-22 19:10:45 +0100
+
+    estructura inicial
+
+ .env.example                           |   15 +
+ Dockerfile                             |   14 +
+ docker-compose.yml                     |   45 +
+ index.js                               |    0
+ package-lock.json                      | 6794 ++++++++++++++++++++++++++++++++
+ package.json                           |   50 +
+ src/config/dbMongo.js                  |    0
+ src/controllers/auth.controller.js     |    0
+ src/controllers/case.controller.js     |    0
+ src/controllers/session.controller.js  |    0
+ src/controllers/user.controller.js     |    0
+ src/middlewares/auth.middleware.js     |    0
+ src/models/case.model.js               |    0
+ src/models/models.js                   |    0
+ src/models/session.model.js            |    0
+ src/models/user.model.js               |    0
+ src/repositories/case.repositoy.js     |    0
+ src/repositories/session.repository.js |    0
+ src/repositories/user.repository.js    |    0
+ src/routes/api.router.js               |    0
+ src/routes/case.router.js              |    0
+ src/routes/session.router.js           |    0
+ src/routes/user.router.js              |    0
+ src/utils/errors.js                    |    0
+ test/auth.test.js                      |    0
+ test/case.test.js                      |    0
+ test/session.test.js                   |    0
+ test/user.test.js                      |    0
+ 28 files changed, 6918 insertions(+)
+
+commit b108ecbc8deeca01acefce299e69577bcb9214af
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-22 21:31:47 +0100
+
+    primera versión de test
+
+ test/auth.test.js    | 80 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ test/case.test.js    | 50 ++++++++++++++++++++++++++++++++
+ test/session.test.js | 39 +++++++++++++++++++++++++
+ test/user.test.js    | 28 ++++++++++++++++++
+ 4 files changed, 197 insertions(+)
+
+commit ae54a16d12f2076f4dc4f7bcd9a858e47c71bfde
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-23 16:47:30 +0100
+
+    reconfiguración para pasar el proyecto a typescript
+    
+    - Renombrar todos los archivos a .ts
+    - Desisntalar con npm jest, nodemon...
+    - Intalación de vitest
+    - Reconfigurar docker para mongo
+    - Incluir .dockerignore
+    - Incluir primera Memoria.md
+    - Readaptar el script del package.json
+
+ .dockerignore                                      |    8 +
+ .env.example                                       |   21 +-
+ Doc/MEMORIA.md                                     |  956 +++
+ Dockerfile                                         |    4 +-
+ docker-compose.yml                                 |   18 +-
+ package-lock.json                                  | 6783 ++++++--------------
+ package.json                                       |   30 +-
+ index.js => src/config/dbMongo.ts                  |    0
+ .../dbMongo.js => controllers/auth.controller.ts}  |    0
+ .../{auth.controller.js => case.controller.ts}     |    0
+ .../{case.controller.js => session.controller.ts}  |    0
+ .../{session.controller.js => user.controller.ts}  |    0
+ src/{controllers/user.controller.js => index.ts}   |    0
+ .../{auth.middleware.js => auth.middleware.ts}     |    0
+ src/models/{case.model.js => case.model.ts}        |    0
+ src/models/{models.js => models.ts}                |    0
+ src/models/{session.model.js => session.model.ts}  |    0
+ src/models/{user.model.js => user.model.ts}        |    0
+ .../{case.repositoy.js => case.repository.ts}      |    0
+ ...session.repository.js => session.repository.ts} |    0
+ .../{user.repository.js => user.repository.ts}     |    0
+ src/routes/{api.router.js => case.router.ts}       |    0
+ src/routes/{case.router.js => router.ts}           |    0
+ .../{session.router.js => session.router.ts}       |    0
+ src/routes/{user.router.js => user.router.ts}      |    0
+ src/utils/{errors.js => errors.ts}                 |    0
+ test/auth.test.js                                  |   80 -
+ test/auth.test.ts                                  |    0
+ test/case.test.js                                  |   50 -
+ test/case.test.ts                                  |    0
+ test/session.test.js                               |   39 -
+ test/session.test.ts                               |    0
+ test/user.test.js                                  |   28 -
+ test/user.test.ts                                  |    0
+ tsconfig.json                                      |   28 +
+ 35 files changed, 3139 insertions(+), 4906 deletions(-)
+
+commit 1f9af9118de1e053a71dd07a73a0699ea301e11c
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-23 23:34:47 +0100
+
+    Crear el modelo de Case
+    
+    - Interface de Enigma
+    - Interface de File
+    - Interface de Case
+    - Definición de los esquemas (enigma,file y case) para mongoose
+    - Crear el modelo de Mongoose
+
+ Doc/MEMORIA.md           |   7 +-
+ src/models/case.model.ts | 179 +++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 182 insertions(+), 4 deletions(-)
+
+commit ff4d6994169f60c8d5f5d03fd0b25bb19b4807db
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-24 00:03:31 +0100
+
+    añadir tests de validaciones del modelo Case
+
+ test/case.test.ts | 265 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 265 insertions(+)
+
+commit f9255bc768d7458bd6586e077c73f015fbccf2d7
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-24 01:53:16 +0100
+
+    Casos iniciales para MongoDB
+    
+    - Crear 01-seed.js
+    - Crear la colección en cases.json
+    - En seed:
+       - leer cases.json y convertir contenido a array de objetos js
+       - Hacer comprobaciones para que cumplan con los requisitos la colección
+       - Insertar la colección en MongoDB
+
+ database/scripts/01-seed.js | 221 +++++++++++++++
+ database/scripts/cases.json | 668 ++++++++++++++++++++++++++++++++++++++++++++
+ src/models/case.model.ts    |   1 -
+ test/case.test.ts           |  12 +-
+ 4 files changed, 900 insertions(+), 2 deletions(-)
+
+commit 0333641f9dc1dcb2665c29372ed97b3896eb3afa
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-24 09:39:51 +0100
+
+    Añadir condición service_healthy
+
+ docker-compose.yml | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+commit 3c863da98867cca1a8ee276ac36c20e8ca304cbb
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-24 15:38:21 +0100
+
+    Construir el modelo del usuario
+    
+    - type UserRole
+    - interface IUser
+    - Esquema de los usuarios
+    - Crear modelo de Mongoose
+
+ src/models/user.model.ts | 60 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+
+commit 6547084712b992f3c8fdad676b9f420a728b6bcf
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-24 16:10:56 +0100
+
+    Tests del modelo User
+
+ test/user.test.ts | 208 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 208 insertions(+)
+
+commit 264795507f3d55f935394bd7046092751e453096
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-25 21:17:00 +0100
+
+    Implementación del modelo sesión
+    
+    Interface ISession
+    Esquema de la sesión
+    función para salvaguardar que se guarde una sesión que no cumpla las reglas
+    crear index para evitar que existan dos sesiones con la misma combinación de usuario, caso o intento. Impide registrar por ejemplo dos primeros intentos del mismo usuario para el mismo caso.
+    Crear el modelo de Mongoose.
+
+ src/models/session.model.ts | 125 ++++++++++++++++++++++++++++++++++++++++++++
+ src/models/user.model.ts    |   3 +-
+ 2 files changed, 127 insertions(+), 1 deletion(-)
+
+commit 5cd6620fc05fecbc59f713ff5c96fb2349c04f0f
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-25 22:04:13 +0100
+
+    Rectificar passwordHash del esquema
+    
+    quitar el regex porque aquí no va, porque es un hash
+
+ src/models/user.model.ts | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit 78ce706d03d9d9269dbeb22fe01c463adcf5be5a
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-25 22:18:47 +0100
+
+    Cambiar test del modelo user y hacer los de session
+
+ src/models/user.model.ts |   2 +-
+ test/session.test.ts     | 273 ++++++++++++++++++++++++++++++++++++++++++++++
+ test/user.test.ts        | 278 ++++++++++++++++++++++-------------------------
+ 3 files changed, 404 insertions(+), 149 deletions(-)
+
+commit 271645a9badb8fdeaf9b4fe8fba92ceebcd99d71
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-25 22:39:11 +0100
+
+    Pasar a inglés funciones y variables
+
+ database/scripts/01-seed.js | 155 ++++++++++++++++++++++----------------------
+ 1 file changed, 76 insertions(+), 79 deletions(-)
+
+commit deb7ef712d53517509043aea3e5aa3f0d4869201
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-25 22:53:07 +0100
+
+    pasar a inglés los test de case
+
+ test/case.test.ts | 182 +++++++++++++++++++++++++++---------------------------
+ 1 file changed, 91 insertions(+), 91 deletions(-)
+
+commit c7261a9b5a4158bee9198ea37827e1520f3378db
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-25 23:24:19 +0100
+
+    Crear 02-seed y json
+    
+    - crear json de session con los documentos de sesiones ficticias
+    - crear json de usuarios con los documentos de usuarios ficticios
+    - crear 02 seed para cargar cuando se levante docker
+
+ database/scripts/02-seed.js    | 188 +++++++++++
+ database/scripts/sessions.json | 710 +++++++++++++++++++++++++++++++++++++++++
+ database/scripts/users.json    | 104 ++++++
+ docker-compose.yml             |   4 +-
+ 4 files changed, 1004 insertions(+), 2 deletions(-)
+
+commit 393c5eb577623ebeceeb70b9493e4f4e41d3e741
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-25 23:32:03 +0100
+
+    añadir select:false a answer y explanation
+
+ src/models/case.model.ts | 6 ++++--
+ src/models/models.ts     | 0
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+commit 21d024cb91dd6c5c9533f2a7d9473a70612c3982
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-25 23:40:16 +0100
+
+    incluir test de seguridad
+    
+    para comprobar que no se debe incluir por defecto en las consultas ni la respuesta ni la explicación
+
+ test/case.test.ts | 40 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+
+commit 49de570d9b690e48f41b7c91e69ab84ed0a2adc2
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-26 00:56:47 +0100
+
+    Implementar env.ts
+
+ .env.example      |  5 +++++
+ src/config/env.ts | 45 +++++++++++++++++++++++++++++++++++++++++++++
+ tsconfig.json     |  1 +
+ 3 files changed, 51 insertions(+)
+
+commit dec04643851fdc97de0783422609a0295674f66a
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-26 01:06:51 +0100
+
+    Conexión a la base de datos
+
+ src/config/dbMongo.ts | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+
+commit 2a0290ab00b07b2eacdf029f4bf20d18e7a33287
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-26 01:44:03 +0100
+
+    Puesta en marcha index
+    
+    > - crear la aplicación express
+    > - permitir que express interprete peticiones json
+    > - configurar para fronted
+    > - ruta de prueba
+    > - conexión con mongo
+
+ src/index.ts | 48 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+
+commit 7ebeb1883bc71c5162dff6dcd0fe483e14007e8f
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-26 11:02:58 +0100
+
+    Error personalizado con el HTTP que debe devolver la API
+
+ package-lock.json      | 31 +++++++++++++++++++++++++++++++
+ package.json           |  2 ++
+ src/index.ts           |  2 +-
+ src/utils/HttpError.ts | 20 ++++++++++++++++++++
+ src/utils/errors.ts    |  0
+ 5 files changed, 54 insertions(+), 1 deletion(-)
+
+commit c0f511b10547eda981f1de489dfc5d8c50cce8e9
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-26 12:09:48 +0100
+
+    Gestionar errores y rutas inexistentes
+
+ src/index.ts                        |  6 +--
+ src/middlewares/error.middleware.ts | 84 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 87 insertions(+), 3 deletions(-)
+
+commit b82ca9f2dabc5ba44ad136ff6ac5827b24379a5d
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-26 12:41:33 +0100
+
+    enrutador principal, ruta para comprobar y ruta auth
+
+ src/index.ts              | 14 ++------------
+ src/routes/auth.routes.ts |  0
+ src/routes/router.ts      | 21 +++++++++++++++++++++
+ 3 files changed, 23 insertions(+), 12 deletions(-)
+
+commit 19d415c3fdd0fb7a8d45a7021728ae936d1559f0
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-26 13:09:52 +0100
+
+    Consultas a MongoDB de usuarios
+    
+    > - Crear usuario
+    - Buscar usuario por email
+    - Buscar usuario por id
+
+ src/repositories/user.repository.ts | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+commit 1f8d7bc4e11a53b7fb2f859e3da38bfb2a7cfd88
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-26 16:59:00 +0100
+
+    Implementar auth.controller y express.d.ts
+    
+    - JWT
+    - Token
+    - Cookie
+    - Registrar
+    - Login
+    - Perfil
+    - Cerrar sesion - borrar cookie
+
+ src/controllers/auth.controller.ts | 140 +++++++++++++++++++++++++++++++++++++
+ src/types/express.d.ts             |  19 +++++
+ 2 files changed, 159 insertions(+)
+
+commit 07451cf984764eaeb724cd8eb9e1c6d171921e7c
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-26 17:15:26 +0100
+
+    Rutas del registro y autentificación
+    
+    - Ruta registro
+    - Ruta login
+    - Ruta lgout
+    - Ruta perfil
+
+ src/routes/auth.routes.ts | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+commit 634820ccd785f0bfe5c122404106627cdd989816
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-26 21:14:19 +0100
+
+    Añadir middleware de autentificación con JWT
+    
+    - Buscar el jwt (en cabecera o cookie)
+    - Comprobar jwt
+
+ src/middlewares/auth.middleware.ts | 40 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+
+commit b0812b12b63b44eb6b9f0b3ecdedbaa27ff69c0a
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-26 23:13:25 +0100
+
+    index on dev: 634820c Añadir middleware de autentificación con JWT
+
+commit e33c04d6dd1349fba938c10ed6853396baa52ec6
+Merge: 634820c b0812b1
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-26 23:13:25 +0100
+
+    WIP on dev: 634820c Añadir middleware de autentificación con JWT
+
+commit 754ac7de8ead567cafd01bb8b3e7b031e4a45f88
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-26 23:30:47 +0100
+
+    test auth
+    
+    - Instalar supertest para simular peticiones HTTP a la API en los test
+    - test para registro
+    - test para inicio sesión
+    - test para acceso al perfil mediante jwt
+    - test para cierre de sesión
+
+ package-lock.json                   |  39 +++++
+ package.json                        |   1 +
+ src/controllers/auth.controller.ts  |   2 +-
+ src/index.ts                        |   4 +-
+ src/middlewares/auth.middleware.ts  |  23 ++-
+ src/middlewares/error.middleware.ts |   5 +-
+ src/repositories/user.repository.ts |   2 +-
+ src/types/express.d.ts              |   5 +-
+ test/auth.test.ts                   | 294 ++++++++++++++++++++++++++++++++++++
+ 9 files changed, 363 insertions(+), 12 deletions(-)
+
+commit 504ad076a82a04b4376720b46b1b80fa824714aa
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-26 23:40:59 +0100
+
+    test de errores
+    
+    errores http provocados.
+    - HttpError, errores controlados
+    - Validaciones de mongoose
+    - Json mal formado
+    - Error inesperado
+
+ test/error.test.ts | 145 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 145 insertions(+)
+
+commit ce73c09a0a3dd7e5f0817befca764014b54d3304
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-26 23:48:14 +0100
+
+    auth.test corregir la comprobación de la cookie en el login
+
+ test/auth.test.ts | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
+
+commit fa7e836a29a928d6e707299031b9eaf4b75acd20
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-28 10:40:47 +0100
+
+    Implementar case.repository
+    
+    Consultas a MongoDB de los casos:
+    - Obtener todos los casos
+    - Obtener un caso por id
+
+ src/repositories/case.repository.ts | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+commit 5658b53c9183105ef827e019149ad7222f871cb2
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-28 13:05:31 +0100
+
+    Controlador del caso
+    
+    - Listar los casos: GET /api/cases
+    - Obtener un caso: GET /api/cases/:id
+
+ src/controllers/case.controller.ts | 40 ++++++++++++++++++++++++++++++++++++++
+ src/controllers/user.controller.ts |  0
+ 2 files changed, 40 insertions(+)
+
+commit 62da05103f2b3dbabdd3c70ef75775f262a41f22
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-28 13:25:21 +0100
+
+    Unificar el tipado de los controladores
+    
+    Sustitución en auth.controller del tipado individual de Request y Response por RequestHandler
+
+ src/controllers/auth.controller.ts | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
+
+commit 1818ff34fa448b60ac310581284c567ab43c704f
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-28 19:00:33 +0100
+
+    Implementar case.routes.ts
+    
+    -Poner las rutas que devuelve el listado de casos y el de un listado por id
+    - Añadir las rutas de los casos al enrutador principal (router.ts)
+
+ src/routes/case.routes.ts                        | 14 ++++++++++++++
+ src/routes/router.ts                             |  7 ++++---
+ src/routes/session.router.ts                     |  0
+ src/routes/{case.router.ts => session.routes.ts} |  0
+ src/routes/user.router.ts                        |  0
+ 5 files changed, 18 insertions(+), 3 deletions(-)
+
+commit 21e1dbd17da94db4347993f978993a6d671f5c7e
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-28 20:09:59 +0100
+
+    corregir ruta case
+
+ src/routes/router.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 2bbb79b84031fbc793305b455b867deaf5dde4d0
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-28 20:31:08 +0100
+
+    corregir unique
+    
+    quitas los mensajes personalizados de unique porque mongoose transforma el error de duplicado y mi errorHandler no reconoce el codigo 11000 y me estaba devolviendo un 500 en vez del 409 que es el que tenía que mostrar.
+
+ src/models/user.model.ts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit e4d55a37a4a96824813003572632d1563a371ba9
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-28 20:36:02 +0100
+
+    corregir unique
+    
+    quitar los mensajes personalizados de unique porque mongoose transforma el error de duplicado y mi errorHandler no reconoce el codigo 11000 y me estaba devolviendo un 500 en vez del 409 que es el que tenía que mostrar.
+
+ src/models/case.model.ts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit 7c5a0712caeb4a52f96a00ae51f92116a1971980
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-28 21:13:34 +0100
+
+    Implementación tests para  API case
+
+ test/cases.api.test.ts | 172 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 172 insertions(+)
+
+commit f698bc19ba390d0fa9ab8df9bf4ecf654c334125
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-28 22:04:30 +0100
+
+    Corregir la obtención del JWT
+    
+    ahora utilizo getToken(req) en isAuthenticated para poder leer el token tanto de Authorization como de la cookie. Antes solo comprobaba la cookie
+
+ src/middlewares/auth.middleware.ts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit cdb7affec3cced7ec023d36f25011ed433f27f0f
+Merge: 7c5a071 f698bc1
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-28 22:18:02 +0100
+
+    Merge branch 'dev' into test
+
+commit ce070fe399ca578b45fea9e2f482dcb12ad321bf
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-28 22:29:13 +0100
+
+    cambios de mensajes que coincidan con la implemtentación el de los test
+
+ src/controllers/case.controller.ts | 2 +-
+ test/cases.api.test.ts             | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+commit 97f607f2a6a0ff3328e92a2df750d04fe31ce139
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-28 22:59:55 +0100
+
+    Corregir test de api case
+
+ test/cases.api.test.ts | 39 ++++++++++-----------------------------
+ 1 file changed, 10 insertions(+), 29 deletions(-)
+
+commit 34b6655fb85d22adf38a80f51a70a8e47586b781
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-28 23:07:23 +0100
+
+    añadir test que compruebe que funciona bearer, que el JWT es válido mediante Bearer
+
+ test/auth.test.ts | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+
+commit d0b0589556b2922f6f18acaa10c5cdf5ed8e9957
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-28 23:10:34 +0100
+
+    Añadir test para comprobar que rechaza un Bearer inventado
+
+ test/auth.test.ts | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+commit 94ae52e68a1f4606a737180f0a8ed417ed596752
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-28 23:18:40 +0100
+
+    He quitado el void porque no hace falta ponerlo
+
+ src/routes/router.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 6dd70cbc1d0771f092c27ed4a0a16b290ea0f8cf
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-29 00:42:17 +0100
+
+    Implementar el repositorio de la sesión
+    
+    - Consultas a mongoDB de las partidas:
+       - Obtener la sesión activa
+       - Obtener la última sesión
+       - Crear una nueva sesión (partida)
+       - Burcar una sesión por id
+       - Guardar cambios de una sesión (partida)
+
+ src/controllers/case.controller.ts     |  2 +-
+ src/middlewares/auth.middleware.ts     |  2 +-
+ src/repositories/session.repository.ts | 50 ++++++++++++++++++++++++++++++++++
+ 3 files changed, 52 insertions(+), 2 deletions(-)
+
+commit fd925e539a83c3bef4e5086c45821b65d490cbb7
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-29 01:01:24 +0100
+
+    Obtener partida - Controlador session
+
+ src/controllers/session.controller.ts | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+
+commit b64e76e54ab040fbbef4f66e72dde4d01128b0e2
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-29 02:02:43 +0100
+
+    Añadir ruta para consultar estado de la partida de un usuario y poner el enrutamiento principal en router
+
+ src/routes/router.ts         |  2 ++
+ src/routes/session.routes.ts | 13 +++++++++++++
+ 2 files changed, 15 insertions(+)
+
+commit ddc8e80e09d43d82fc6336c837cd4ba6b0c8b998
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-29 02:36:13 +0100
+
+    Añadir test para los GET de session
+
+ test/sessions.api.test.ts | 193 ++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 193 insertions(+)
+
+commit 511c6a13d47f4f28947df2a05a3b0ea243a8c40c
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-29 02:56:30 +0100
+
+    Buscar partida completada de un usuario en un caso
+
+ src/repositories/case.repository.ts    |  8 ++++++++
+ src/repositories/session.repository.ts | 14 ++++++++++++--
+ 2 files changed, 20 insertions(+), 2 deletions(-)
+
+commit ddbf5c9f08c4c030a426d1a6e07120bbc14d1879
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-29 03:29:11 +0100
+
+    Implementa la lógica para empezar las partidas en session.controller
+    
+    Se comprueba que el caso exista, esté desbloqueado y que no tenga una partida activa. También se mira los números de intento y crear la partida.
+
+ src/controllers/session.controller.ts | 77 ++++++++++++++++++++++++++++++++++-
+ 1 file changed, 75 insertions(+), 2 deletions(-)
+
+commit 1b8e51710706e489c8206e2f4a779eb1de1bdb1f
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-29 03:36:55 +0100
+
+    Añadir ruta para iniciar sesióny el enrutamiento principal
+
+ src/routes/session.routes.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+commit 80dba2944318b73496f84180f473ceaa1de42abe
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-29 11:30:57 +0100
+
+    Obtener los datos que se necesitan para jugar un caso
+
+ src/repositories/case.repository.ts    | 16 ++++++++++++++++
+ src/repositories/session.repository.ts |  6 ++++--
+ 2 files changed, 20 insertions(+), 2 deletions(-)
+
+commit 043a8210fd2d0031bef65953beb857bde25f4c80
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-29 12:00:15 +0100
+
+    Implementación para mostrar el enigma actual de una partida
+
+ src/controllers/session.controller.ts | 68 +++++++++++++++++++++++++++++++++--
+ 1 file changed, 66 insertions(+), 2 deletions(-)
+
+commit 2d63aadcf1e3b26a5100f18cb77ab03a9beda846
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-29 12:15:44 +0100
+
+    Añadida ruta para consultar el enigam actual de la partida del usuario
+
+ src/routes/session.routes.ts | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+commit fe1d9f4544eb35de17be5942b891333b8ba0c322
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-29 12:29:24 +0100
+
+    Corregir el select del getCaseForGameById, no contruía bien el texto y fallaba.
+
+ src/controllers/session.controller.ts  | 4 ++--
+ src/repositories/case.repository.ts    | 5 +++--
+ src/repositories/session.repository.ts | 2 +-
+ 3 files changed, 6 insertions(+), 5 deletions(-)
+
+commit a810cea75d182ef5d9124e409ca35ca1af47c141
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-29 12:34:27 +0100
+
+    Rectificar la corrección del select para obetener los datos necesarios para jugar un caso, sobraba el +
+
+ src/repositories/case.repository.ts | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+commit 378a4fa4101341c3d1c80f53cad14021d41b599f
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-29 12:46:36 +0100
+
+    obtener las respuestas de los enigmas del caso para comprobar la respuesta del usuario
+
+ src/repositories/case.repository.ts | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+commit 07981eaa29ca429bb847b95db44e6ff4601c92e2
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-29 14:37:38 +0100
+
+    Comprobar la respuesta del usuario al enigma en el que se encuentra
+
+ src/controllers/session.controller.ts | 125 +++++++++++++++++++++++++++++++++-
+ 1 file changed, 123 insertions(+), 2 deletions(-)
+
+commit bca57e74f2845c20c7b0e83e5a0f07f195892e54
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-29 15:19:29 +0100
+
+    Añadir ruta para enviar una respuesta a un enigma de la partida del usuario
+
+ src/routes/session.routes.ts | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+commit 0b125202d74b40c56f1b4e92d4507d2dd23842c1
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-29 17:15:38 +0100
+
+    Implementar isAdmin
+    
+    Este comprueba que el usuario autenticado sea el administrador
+
+ src/middlewares/auth.middleware.ts | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+commit f7497ddedbdc976f7efde552e255972835ef769e
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-29 18:16:41 +0100
+
+    Añadir consulta de partidas para el admin
+    
+    Se crea una ruta protegida para consultar todas las partidas con el middleware isAdmin
+
+ src/controllers/admin.controller.ts    | 14 ++++++++++++++
+ src/repositories/session.repository.ts | 10 ++++++++++
+ src/routes/admin.routes.ts             | 15 +++++++++++++++
+ src/routes/router.ts                   |  2 ++
+ 4 files changed, 41 insertions(+)
+
+commit dc870c94e2269c524cf5861bc4b01afb3ebe4c42
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-29 20:20:33 +0100
+
+    Añadir gestión de los casos para el admin
+    
+    Implementar los endpoints:
+      - crear
+      - modificar
+      - eliminar
+    con validaciones de datos, control de permisos y restricciones para proteger las partidas que ya existen
+
+ src/controllers/admin.controller.ts    | 179 +++++++++++++++++++++++++++++++++
+ src/repositories/case.repository.ts    |  39 ++++++-
+ src/repositories/session.repository.ts |   9 ++
+ src/routes/admin.routes.ts             |   8 +-
+ 4 files changed, 232 insertions(+), 3 deletions(-)
+
+commit b036069dee1fbb7cf74c5c685283d458763c4ad0
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-29 20:34:31 +0100
+
+    Añadir test para partidas y admin
+    
+    Test de pruebas para el CRUD de casos, los permisos de admin y la lógica de las partidas
+
+ test/admin.api.test.ts         | 386 ++++++++++++++++++++++++++++++++++
+ test/admin.middleware.test.ts  |  43 ++++
+ test/sessions.game.api.test.ts | 466 +++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 895 insertions(+)
+
+commit af2a4793210d13e8c962c572864eb7c2aa339d00
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-29 21:13:46 +0100
+
+    Añadir ranking de jugadores del juego
+    
+    - Crear repositorio con una agregación de mongoDB para calcular y ordenar las puntuaciones
+    - Crear el controlador
+    - Crear el routes de ranking
+    - Agregar la ruta al router principal
+
+ src/controllers/ranking.controller.ts  | 15 ++++++
+ src/repositories/ranking.repository.ts | 84 ++++++++++++++++++++++++++++++++++
+ src/routes/ranking.routes.ts           | 15 ++++++
+ src/routes/router.ts                   |  2 +
+ 4 files changed, 116 insertions(+)
+
+commit 76b717c69253d5731b9a3a7ebf19562953dc4e14
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-29 21:22:02 +0100
+
+    test para ranking
+
+ test/ranking.api.test.ts | 187 +++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 187 insertions(+)
+
+commit c67e45ef7d6e94aec2d3ad513223baed9314d033
+Author: EstherUc <104575330+EstherUc@users.noreply.github.com>
+Date:   2026-11-29 22:04:50 +0100
+
+    Swagger: yamls y config
+
+ package-lock.json        |  20 ++
+ package.json             |   2 +
+ src/config/swagger.ts    |  34 +++
+ src/docs/admin.yaml      | 195 ++++++++++++++
+ src/docs/auth.yaml       |  96 +++++++
+ src/docs/cases.yaml      |  39 +++
+ src/docs/components.yaml | 690 +++++++++++++++++++++++++++++++++++++++++++++++
+ src/docs/general.yaml    |  17 ++
+ src/docs/ranking.yaml    |  17 ++
+ src/docs/sessions.yaml   | 113 ++++++++
+ src/index.ts             |   4 +-
+ 11 files changed, 1225 insertions(+), 2 deletions(-)

@@ -1,0 +1,1119 @@
+{
+	"info": {
+		"_postman_id": "15cc9fb7-8ea7-4c0b-9896-94d9a4a275c9",
+		"name": "BlackBox",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "34826687"
+	},
+	"item": [
+		{
+			"name": "01 - General",
+			"item": [
+				{
+					"name": "Health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/health",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"health"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Ruta errónea 404",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/ruta-inventada",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"ruta-inventada"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "02 - Autenticación",
+			"item": [
+				{
+					"name": "Respuestas de error",
+					"item": [
+						{
+							"name": "Registro - Error",
+							"item": [
+								{
+									"name": "Registro - Falta email",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"username\": \"prueba_error\",\n  \"password\": \"Blackbox1234!\",\n  \"passwordRepeat\": \"Blackbox1234!\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/auth/register",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"register"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Registro - Falta contraseña",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"username\": \"prueba_error\",\n  \"email\": \"prueba_error@ejemplo.com\",\n  \"passwordRepeat\": \"Blackbox1234!\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/auth/register",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"register"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Registro - Contraseña débil",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"username\": \"prueba_error\",\n  \"email\": \"prueba_error@ejemplo.com\",\n  \"password\": \"Blackbox\",\n  \"passwordRepeat\": \"Blackbox\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/auth/register",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"register"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Registro - Contraseñas distintas",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"username\": \"prueba_error\",\n  \"email\": \"prueba_error@ejemplo.com\",\n  \"password\": \"Blackbox1234!\",\n  \"passwordRepeat\": \"Blackbox5555!\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/auth/register",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"register"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Registro - Email inválido",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"username\": \"prueba_error\",\n  \"email\": \"prueba_errorejemplo.com\",\n  \"password\": \"Blackbox1234!\",\n  \"passwordRepeat\": \"Blackbox1234!\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/auth/register",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"register"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Registro - Username demasiado corto",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"username\": \"an\",\n  \"email\": \"prueba_error@ejemplo.com\",\n  \"password\": \"Blackbox1234!\",\n  \"passwordRepeat\": \"Blackbox1234!\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/auth/register",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"register"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Registro - Email duplicado",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"username\": \"prueba_error\",\n  \"email\": \"ana@blackbox.example\",\n  \"password\": \"Blackbox1234!\",\n  \"passwordRepeat\": \"Blackbox1234!\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/auth/register",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"register"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Registro - Username duplicado",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"username\": \"ana\",\n  \"email\": \"prueba_error@ejemplo.com\",\n  \"password\": \"Blackbox1234!\",\n  \"passwordRepeat\": \"Blackbox1234!\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/auth/register",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"register"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Login - Error",
+							"item": [
+								{
+									"name": "Login - Falta contraseña",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"email\": \"laura@ejemplo.com\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/auth/login",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"login"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Login - Email inexistente",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"email\": \"error@ejemplo.com\",\n  \"password\": \"Blackbox1234!\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/auth/login",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"login"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Login - Contraseña incorrecta",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"email\": \"laura@ejemplo.com\",\n  \"password\": \"ClaveIncorrecta123!\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/auth/login",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"login"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Perfil - Error",
+							"item": [
+								{
+									"name": "Perfil - Sin iniciar sesión",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/auth/me",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"me"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Perfil - Token incorrecto",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/auth/me",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"me"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Registro",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"laura\",\n  \"email\": \"laura@ejemplo.com\",\n  \"password\": \"Blackbox1234!\",\n  \"passwordRepeat\": \"Blackbox1234!\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"ana@blackbox.example\",\n  \"password\": \"Blackbox2026!\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Perfil",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"laura@ejemplo.com\",\n  \"password\": \"Blackbox1234!\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/me",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/logout",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"logout"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "03 - Casos",
+			"item": [
+				{
+					"name": "Respuestas de error",
+					"item": [
+						{
+							"name": "Casos por Id - Formato erróneo",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/cases/adfasdf",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"cases",
+										"adfasdf"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Casos por Id - id no existe",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/cases/6b075ee948d9ec4b16183f10",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"cases",
+										"6b075ee948d9ec4b16183f10"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Listado Casos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/cases",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"cases"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Casos por Id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/cases/{{caseId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"cases",
+								"{{caseId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "04 - Partidas",
+			"item": [
+				{
+					"name": "Respuestas de error",
+					"item": [
+						{
+							"name": "Consultar partida - Sin autenticación",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/sessions/6b075eea48d9ec4b16183fc1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"sessions",
+										"6b075eea48d9ec4b16183fc1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Consultar partida - ID incorrecto",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/sessions/idinvalido",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"sessions",
+										"idinvalido"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Consultar partida - No existe",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/sessions/507f1f77bcf86cd799439011",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"sessions",
+										"507f1f77bcf86cd799439011"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Consultar partida - Otro usuario",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/sessions/6b075eea48d9ec4b16183fc1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"sessions",
+										"6b075eea48d9ec4b16183fc1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Iniciar partida - Con partida activa",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"caseId\": \"6b075ee948d9ec4b16183fa7\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/sessions",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"sessions"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Consultar partida por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/sessions/6b0c355ef89ceb084dc6cac0",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"sessions",
+								"6b0c355ef89ceb084dc6cac0"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Iniciar partida",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"caseId\": \"6b075ee948d9ec4b16183fa8\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/sessions",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"sessions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Consultar enigma actual",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/sessions/6b075eea48d9ec4b16183fbf/enigma",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"sessions",
+								"6b075eea48d9ec4b16183fbf",
+								"enigma"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Responder enigma",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"answer\": \"respuesta incorrecta de prueba\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/sessions/6b0c355ef89ceb084dc6cac0/answer",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"sessions",
+								"6b0c355ef89ceb084dc6cac0",
+								"answer"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "05 - Ranking",
+			"item": [
+				{
+					"name": "Consultar ranking",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/ranking",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"ranking"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "06 - Admin",
+			"item": [
+				{
+					"name": "Respuestas de error",
+					"item": [
+						{
+							"name": "Consultar partidas - Sin autenticación",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/admin/sessions",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"sessions"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Consultar partidas - Sin permisos",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/admin/sessions",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"sessions"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Eliminar un caso que no existe",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "\n{\n  \"title\": \"El eco del sistema - Modificado\",\n  \"description\": \"Caso temporal actualizado por el administrador desde Postman.\"\n}\n"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/cases/6b0c73d92582b5dc7a9c9732",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"cases",
+										"6b0c73d92582b5dc7a9c9732"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Eliminar un caso - ID no válido",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "\n{\n  \"title\": \"El eco del sistema - Modificado\",\n  \"description\": \"Caso temporal actualizado por el administrador desde Postman.\"\n}\n"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/cases/1234asd",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"cases",
+										"1234asd"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Eliminar un caso - sin permisos",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "\n{\n  \"title\": \"El eco del sistema - Modificado\",\n  \"description\": \"Caso temporal actualizado por el administrador desde Postman.\"\n}\n"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/cases/6b0c73d92582b5dc7a9c9732",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"cases",
+										"6b0c73d92582b5dc7a9c9732"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Eliminar caso con partidas",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "\n{\n  \"title\": \"El eco del sistema - Modificado\",\n  \"description\": \"Caso temporal actualizado por el administrador desde Postman.\"\n}\n"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/cases/6b075ee948d9ec4b16183fa8",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"cases",
+										"6b075ee948d9ec4b16183fa8"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Login - Admin",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"rocio@blackbox.example\",\n    \"password\": \"AdminBlackbox2026!\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Consultar todas las partidas - Admin",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/admin/sessions",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"sessions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Crear caso nuevo",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"CASE_07\",\n  \"order\": 7,\n  \"title\": \"El eco del sistema\",\n  \"description\": \"Caso temporal creado para probar la administración de BLACKBOX en Postman.\",\n  \"completionMessage\": \"Has resuelto el caso temporal de prueba.\",\n  \"files\": [\n    {\n      \"order\": 1,\n      \"title\": \"La primera pista\",\n      \"intro\": \"Una señal desconocida aparece en el sistema.\",\n      \"enigmas\": [\n        {\n          \"order\": 1,\n          \"code\": \"C07_F1_E1\",\n          \"title\": \"Señal inicial\",\n          \"question\": \"¿Qué palabra aparece en la primera transmisión?\",\n          \"content\": \"El mensaje recibido dice: ECO.\",\n          \"answer\": \"eco\",\n          \"explanation\": \"La transmisión mostraba la palabra ECO.\"\n        },\n        {\n          \"order\": 2,\n          \"code\": \"C07_F1_E2\",\n          \"title\": \"La brújula\",\n          \"question\": \"¿Qué dirección indica el mensaje?\",\n          \"content\": \"La nota encontrada dice: NORTE.\",\n          \"answer\": \"norte\",\n          \"explanation\": \"La nota señala el norte.\"\n        },\n        {\n          \"order\": 3,\n          \"code\": \"C07_F1_E3\",\n          \"title\": \"Código de acceso\",\n          \"question\": \"¿Cuál es el número del acceso?\",\n          \"content\": \"En la pantalla aparece el número 7.\",\n          \"answer\": \"7\",\n          \"explanation\": \"El acceso está marcado con el número 7.\"\n        }\n      ]\n    },\n    {\n      \"order\": 2,\n      \"title\": \"La sala oculta\",\n      \"intro\": \"El equipo encuentra una sala que no figura en los planos.\",\n      \"enigmas\": [\n        {\n          \"order\": 1,\n          \"code\": \"C07_F2_E1\",\n          \"title\": \"Color de alarma\",\n          \"question\": \"¿De qué color es la alarma?\",\n          \"content\": \"El piloto de alarma está iluminado en rojo.\",\n          \"answer\": \"rojo\",\n          \"explanation\": \"El piloto de la alarma es rojo.\"\n        },\n        {\n          \"order\": 2,\n          \"code\": \"C07_F2_E2\",\n          \"title\": \"Nombre del servidor\",\n          \"question\": \"¿Cómo se llama el servidor?\",\n          \"content\": \"En la etiqueta del equipo se lee ATLAS.\",\n          \"answer\": \"atlas\",\n          \"explanation\": \"El nombre ATLAS aparece en la etiqueta.\"\n        },\n        {\n          \"order\": 3,\n          \"code\": \"C07_F2_E3\",\n          \"title\": \"Última cifra\",\n          \"question\": \"¿Cuál es la última cifra de la clave?\",\n          \"content\": \"La clave parcial termina en 4.\",\n          \"answer\": \"4\",\n          \"explanation\": \"La última cifra de la clave es 4.\"\n        }\n      ]\n    },\n    {\n      \"order\": 3,\n      \"title\": \"El cierre\",\n      \"intro\": \"Queda una última puerta antes de resolver el misterio.\",\n      \"enigmas\": [\n        {\n          \"order\": 1,\n          \"code\": \"C07_F3_E1\",\n          \"title\": \"Archivo principal\",\n          \"question\": \"¿Cuál es el nombre del archivo?\",\n          \"content\": \"El sistema muestra el archivo NEXO.\",\n          \"answer\": \"nexo\",\n          \"explanation\": \"El archivo se llama NEXO.\"\n        },\n        {\n          \"order\": 2,\n          \"code\": \"C07_F3_E2\",\n          \"title\": \"Palabra de control\",\n          \"question\": \"¿Qué palabra activa el control?\",\n          \"content\": \"La consola solicita escribir LUZ.\",\n          \"answer\": \"luz\",\n          \"explanation\": \"La consola solicita la palabra LUZ.\"\n        },\n        {\n          \"order\": 3,\n          \"code\": \"C07_F3_E3\",\n          \"title\": \"Salida final\",\n          \"question\": \"¿Qué palabra abre la salida?\",\n          \"content\": \"Junto a la puerta hay un cartel: SALIDA.\",\n          \"answer\": \"salida\",\n          \"explanation\": \"El cartel de la puerta indica SALIDA.\"\n        }\n      ]\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/admin/cases",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"cases"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Modificar un caso",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "\n{\n  \"title\": \"El eco del sistema - Modificado\",\n  \"description\": \"Caso temporal actualizado por el administrador desde Postman.\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/admin/cases/6b0c73d92582b5dc7a9c9732",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"cases",
+								"6b0c73d92582b5dc7a9c9732"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar un caso",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/admin/cases/6b0c73d92582b5dc7a9c9732",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"cases",
+								"6b0c73d92582b5dc7a9c9732"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": ""
+		},
+		{
+			"key": "caseId",
+			"value": ""
+		}
+	]
+}
