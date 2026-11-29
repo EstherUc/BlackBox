@@ -38,7 +38,7 @@ export const createSession = async (userId: string, caseId: string, attempt: num
  */
 export const getSessionById = async (sessionId: string) => {
     return SessionModel.findById(sessionId);
-}
+};
 
 
 /**
@@ -47,4 +47,14 @@ export const getSessionById = async (sessionId: string) => {
  */
 export const saveSession = async ( session: HydratedDocument<ISession>) => {
     return session.save(); //save ejecutará antes de guardar el pre("validate") que hay en el modelo. Antes de guardar, valida
-}
+};
+
+/**
+ * buscar una partida completada de un usuario en un caso
+ * No importa el intento, solo que esté completada
+ * Devuelve la sesión si existe o null si no la encuentra
+ */
+export const getCompletedSession = async (userId: string, caseId: string) => {
+    return SessionModel.findOne({ userId, caseId, status: "completed" });
+};
+

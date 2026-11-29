@@ -24,3 +24,11 @@ export const getCaseById = async (id: string) => {
     return CaseModel.findById(id).select(PUBLIC_CASE_FIELDS);
 };
 
+
+/**
+ * Busca un caso por su orden.
+ * Sirve para comprobar si el jugador ha completado el caso anterior.
+ */
+export const getCaseByOrder = async (order: number) => {
+    return CaseModel.findOne({ order }).select(PUBLIC_CASE_FIELDS);
+};
