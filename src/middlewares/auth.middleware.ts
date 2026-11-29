@@ -55,3 +55,21 @@ export const isAuthenticated: RequestHandler = (req, _res, next) => {
         next(new HttpError(401, "Token no válido o caducado"));
     }
 };
+
+
+/**
+ * Comprueba que el usuario autenticado tenga rol de admin
+ * Debe ejecutarse después de isAuthenticated
+ */
+export const isAdmin: RequestHandler = (req, res, next) => {
+
+    if (!req.user) {
+        throw new HttpError(401, "No has iniciado sesión");
+    }
+
+    if (req.user.role !== "admin") {
+        throw new HttpError(403, "Acceso solo para administradores");
+    }
+
+    next();
+};
