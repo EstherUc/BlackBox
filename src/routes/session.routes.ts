@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getSession } from "../controllers/session.controller.ts";
+import { getSession, startSession } from "../controllers/session.controller.ts";
 import { isAuthenticated } from "../middlewares/auth.middleware.ts";
 
 
@@ -7,6 +7,7 @@ import { isAuthenticated } from "../middlewares/auth.middleware.ts";
 const sessionRouter = Router();
 
 sessionRouter.get("/:id", isAuthenticated, getSession); //solo un usuario autenticado puede consultar el estado de su partida. 
+sessionRouter.post("/", isAuthenticated, startSession); //solo un usuario autenticado puede iniciar una partida.
 
 
 export default sessionRouter;
