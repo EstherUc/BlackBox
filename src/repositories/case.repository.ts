@@ -39,12 +39,13 @@ export const getCaseByOrder = async (order: number) => {
  * NO recuperamos las repuestas ni las explicaciones de los enigmas, solo los datos necesarios para jugar
  */
 export const getCaseForGameById = async (caseId: string) => {
-    return CaseModel.findById(caseId).select("title" +
+    return CaseModel.findById(caseId).select(["title" +
                                             "files.order files.title files.intro" +
                                             "files.enigmas.order files.enigmas.code" +
                                             "files.enigmas.title files.enigmas.question" +
                                             "files.enigmas.content"
-    );
+    ].join(" ")); //join(" ") convierte el array en un string con los elementos separados por un espacio, que es lo que espera Mongoose
+
 };
 
 

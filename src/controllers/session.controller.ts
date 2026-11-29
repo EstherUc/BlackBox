@@ -50,7 +50,7 @@ export const startSession: RequestHandler<unknown, unknown, StartSessionBody> = 
         throw new HttpError(401, "No has iniciado sesión");
     }
 
-    const { caseId } = req.body;
+    const { caseId } = req.body ?? {}; //si llega una petición sin body evitamos que falle la desestructuración con ?? {} y se responderá con un 400 de validación.
 
     if(!caseId || typeof caseId !== "string" || !mongoose.isObjectIdOrHexString(caseId)){
         throw new HttpError(400, "El identificador del caso no es válido");
@@ -66,7 +66,7 @@ export const startSession: RequestHandler<unknown, unknown, StartSessionBody> = 
     const activeSession = await getActiveSession(req.user.userId, caseId); //req..user.userId tiene el identificador del usuario que viene del jwt
 
     if(activeSession){
-        throw new HttpError(400, "Ya tienes una partida activa en este caso");
+        throw new HttpError(409, "Ya tienes una partida activa en este caso");
     }
 
     //El primer caso siempre está desbloqueado.

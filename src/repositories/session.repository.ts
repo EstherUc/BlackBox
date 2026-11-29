@@ -1,6 +1,6 @@
 import { SessionModel, type ISession } from "../models/session.model.ts";
 import type { HydratedDocument } from "mongoose"; //HydratedDocument representa el documento real de MongoDB
-import { getCaseForGameById } from "../repositories/case.repository.ts";
+
 
 
 //CONSULTAS A MongoDB (mediante Mongoose) de las partidas
