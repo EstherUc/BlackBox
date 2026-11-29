@@ -53,3 +53,12 @@ export const getCaseForGameById = async (caseId: string) => {
 };
 
 
+/**
+ * Obtiene un caso con las respuestas de sus enigmas
+ * Solo se utiliza dentro del servidor para comprobar si la respuesta del jugador es correcta
+ * NUNCA devolvemos las respuestas al usuario
+ */
+export const getCaseWithAnswersById = async (caseId: string) => {
+    return CaseModel.findById(caseId).select("+files.enigmas.answer +files.enigmas.explanation"); //el + por delante es porque esos campos en el modelo están marcados como select: false y así los incluimos en la consulta
+};
+
