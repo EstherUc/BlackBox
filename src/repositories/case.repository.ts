@@ -1,4 +1,4 @@
-import { CaseModel } from "../models/case.model.ts";
+import { CaseModel, type ICase } from "../models/case.model.ts";
 
 
 //CONSULTAS A MongoDB (mediante Mongoose) de los casos
@@ -60,5 +60,42 @@ export const getCaseForGameById = async (caseId: string) => {
  */
 export const getCaseWithAnswersById = async (caseId: string) => {
     return CaseModel.findById(caseId).select("+files.enigmas.answer +files.enigmas.explanation"); //el + por delante es porque esos campos en el modelo están marcados como select: false y así los incluimos en la consulta
+};
+
+
+////// ADMIN /////
+
+
+/**
+ * Crea un caso nuevo con sus expedientes y enigmas.
+ */
+export const createCase = async (data: ICase) => {
+    return CaseModel.create(data);
+};
+
+
+/**
+ * Modifica los datos de un caso existente.
+ */
+export const updateCase = async ( id: string, data: Partial<ICase>) => { //Partial<ICase> permite modificar solo algunos campos del caso
+    //new: true hace que Mongoose devuelva el documento actualizado, no el anterior y unValidators: true activa las validaciones del esquema durante la actualización
+    return CaseModel.findByIdAndUpdate( id, { $set: data }, { new: true, runValidators: true }).select("+files.enigmas.answer +files.enigmas.explanation");
+};
+
+
+/**
+ * Elimina un caso por su identificador.
+ */
+export const deleteCase = async (id: string) => {
+    return CaseModel.findByIdAndDelete(id).select("+files.enigmas.answer +files.enigmas.explanation");
+};
+
+
+/**
+ * Busca el último caso según su orden.
+ * Sirve para añadir casos nuevos y evitar borrar casos intermedios.
+ */
+export const getLastCase = async () => {
+    return CaseModel.findOne().sort({ order: -1 }).select("_id order");
 };
 

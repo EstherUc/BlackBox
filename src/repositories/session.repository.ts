@@ -69,4 +69,13 @@ export const getAllSessions = async () => {
 };
 
 
+//// PARA el ADMIN /////
+
+/**
+ * Comprueba si existe alguna partida asociada a un caso.
+ * Evita borrar casos que ya tienen historial de jugadores.
+ */
+export const hasSessionsForCase = async (caseId: string) => {
+    return SessionModel.exists({ caseId }); //si existe devuelve el _id y si no exite un null
+};
 
