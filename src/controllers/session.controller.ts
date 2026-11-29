@@ -2,7 +2,7 @@ import type { RequestHandler } from "express";
 import mongoose from "mongoose";
 import { getSessionById, getActiveSession, getLastSession, getCompletedSession, createSession } from "../repositories/session.repository.ts";
 import { HttpError } from "../utils/HttpError.ts";
-import { getCaseById, getCaseByOrder } from "../repositories/case.repository.ts";
+import { getCaseById, getCaseByOrder, getCaseForGameById } from "../repositories/case.repository.ts";
 
 
 
@@ -87,7 +87,6 @@ export const startSession: RequestHandler<unknown, unknown, StartSessionBody> = 
     }
 
     const lastSession = await getLastSession(req.user.userId, caseId); //Buscamos el último intento del usuario en este caso
-
     
     let attempt;
 
@@ -101,5 +100,70 @@ export const startSession: RequestHandler<unknown, unknown, StartSessionBody> = 
 
     res.status(201).json({ data: session });
 
+};
+
+
+/**
+ * Muestra el enigma actual de una partida
+ * GET /api/sessions/:id/enigma
+ */
+export const getCurrentEnigma: RequestHandler<{id: string}> = async (req,res) => {
+
+    if(!req.user){  //comprobamos que el usuario haya iniciado sesión
+        throw new HttpError(401, "No has iniciado sesión");
+    }
+
+    const id = req.params.id;
+
+    if(!id || !mongoose.isObjectIdOrHexString(id)){ //comprobamos el id de la partida que llega por parámetro
+        throw new HttpError(400, "El identificador de la partida no es válido");
+    }
+
+    const session = await getSessionById(id);
+
+    if(!session || session.userId.toString() !== req.user.userId){ //si no existe o pertenece a otro usuario, no se puede consultar
+        throw new HttpError(404, "Partida no encontrada");
+    }
+
+    if (session.status !== "active") { //solo se muestran los enigmas de las partidas activas 
+        throw new HttpError(409, "La partida ya ha terminado");
+    }
+
+    const caseData = await getCaseForGameById(session.caseId.toString()); //obtenemos los expedientes y enigmas del caso 
+
+    if (!caseData) {
+        throw new HttpError(404, "Caso no encontrado");
+    }
+
+    const currentFile = caseData.files.find( file => file.order === session.currentFile );  //busacamos el expediente en el que está el jugador
+
+    if (!currentFile) {
+        throw new HttpError(500, "No se ha podido cargar el expediente actual");
+    }
+
+    const currentEnigma = currentFile.enigmas.find( enigma => enigma.order === session.currentEnigma ); //buscamos el enigma actual dentro de ese expediente 
+
+    if (!currentEnigma) {
+        throw new HttpError(500, "No se ha podido cargar el enigma actual");
+    }
+
+    res.status(200).json({ data: {
+                            sessionId: session._id.toString(),
+                            remainingLives: session.remainingLives,
+                            caseTitle: caseData.title,
+                            file: {
+                                order: currentFile.order,
+                                title: currentFile.title,
+                                intro: currentFile.intro
+                            },
+                            enigma: {
+                                order: currentEnigma.order,
+                                code: currentEnigma.code,
+                                title: currentEnigma.title,
+                                question: currentEnigma.question,
+                                content: currentEnigma.content
+                            }
+                        }
+    });
 
 };
