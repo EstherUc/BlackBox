@@ -60,3 +60,13 @@ export const getCompletedSession = async (userId: string, caseId: string) => {
 };
 
 
+/**
+ * Obtiene todas las partidas ordenadas de la más reciente a la más antigua.
+ * Es para la administración de BLACKBOX.
+ */
+export const getAllSessions = async () => {
+    return SessionModel.find().sort({ createdAt: -1 });
+};
+
+
+
