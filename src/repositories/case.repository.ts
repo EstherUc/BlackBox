@@ -32,3 +32,19 @@ export const getCaseById = async (id: string) => {
 export const getCaseByOrder = async (order: number) => {
     return CaseModel.findOne({ order }).select(PUBLIC_CASE_FIELDS);
 };
+
+
+/**
+ * obtiene los datos necesarios para jugar un caso
+ * NO recuperamos las repuestas ni las explicaciones de los enigmas, solo los datos necesarios para jugar
+ */
+export const getCaseForGameById = async (caseId: string) => {
+    return CaseModel.findById(caseId).select("title" +
+                                            "files.order files.title files.intro" +
+                                            "files.enigmas.order files.enigmas.code" +
+                                            "files.enigmas.title files.enigmas.question" +
+                                            "files.enigmas.content"
+    );
+};
+
+

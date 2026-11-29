@@ -1,12 +1,13 @@
 import { SessionModel, type ISession } from "../models/session.model.ts";
 import type { HydratedDocument } from "mongoose"; //HydratedDocument representa el documento real de MongoDB
+import { getCaseForGameById } from "../repositories/case.repository.ts";
 
 
 //CONSULTAS A MongoDB (mediante Mongoose) de las partidas
 
 
 /**
- * Busca si un usuario ya tiene una partida actiba en un caso
+ * Busca si un usuario ya tiene una partida activa en un caso
  * Devuelve la sesión si existe o null si no la encuentra
  */
 export const getActiveSession = async (userId: string, caseId: string) => { //son tipo string porque el usuario vendrá del jwt y el caso de la petición
@@ -42,7 +43,7 @@ export const getSessionById = async (sessionId: string) => {
 
 
 /**
- * Guarda los cambios de un partida existente
+ * Guarda los cambios de una partida existente
  * Mongoose comprueba las validadiones del modelo antes de guardar
  */
 export const saveSession = async ( session: HydratedDocument<ISession>) => {
@@ -57,4 +58,5 @@ export const saveSession = async ( session: HydratedDocument<ISession>) => {
 export const getCompletedSession = async (userId: string, caseId: string) => {
     return SessionModel.findOne({ userId, caseId, status: "completed" });
 };
+
 
