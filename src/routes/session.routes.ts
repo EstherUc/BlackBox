@@ -1,0 +1,13 @@
+import { Router } from "express";
+import { getSession } from "../controllers/session.controller.ts";
+import { isAuthenticated } from "../middlewares/auth.middleware.ts";
+
+
+//todas las rutas relacionadas las partidas (sessions) agrupadas
+const sessionRouter = Router();
+
+sessionRouter.get("/:id", isAuthenticated, getSession); //solo un usuario autenticado puede consultar el estado de su partida. 
+
+
+export default sessionRouter;
+
