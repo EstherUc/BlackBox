@@ -1,9 +1,27 @@
 import type { RequestHandler } from "express";
 import mongoose from "mongoose";
-import { getSessionById, getActiveSession, getLastSession, getCompletedSession, createSession, saveSession } from "../repositories/session.repository.ts";
+import { getSessionById, getActiveSession, getLastSession, getCompletedSession, createSession, saveSession, getSessionsByUserId } from "../repositories/session.repository.ts";
 import { HttpError } from "../utils/HttpError.ts";
 import { getCaseById, getCaseByOrder, getCaseForGameById, getCaseWithAnswersById } from "../repositories/case.repository.ts";
 
+
+/**
+ * Obtiene todas las partidas del usuario autenticado.
+ * Permite consultar su historial y recuperar su progreso.
+ * GET /api/sessions
+ */
+export const listSessions: RequestHandler = async (req, res) => {
+
+    const userId = req.user?.userId;
+
+    if (!userId) {
+        throw new HttpError(401, "No autorizado");
+    }
+
+    const sessions = await getSessionsByUserId(userId);
+
+    res.status(200).json({ data: sessions });
+};
 
 
 /**
@@ -147,23 +165,27 @@ export const getCurrentEnigma: RequestHandler<{id: string}> = async (req,res) =>
         throw new HttpError(500, "No se ha podido cargar el enigma actual");
     }
 
-    res.status(200).json({ data: {
-                            sessionId: session._id.toString(),
-                            remainingLives: session.remainingLives,
-                            caseTitle: caseData.title,
-                            file: {
-                                order: currentFile.order,
-                                title: currentFile.title,
-                                intro: currentFile.intro
-                            },
-                            enigma: {
-                                order: currentEnigma.order,
-                                code: currentEnigma.code,
-                                title: currentEnigma.title,
-                                question: currentEnigma.question,
-                                content: currentEnigma.content
-                            }
-                        }
+    res.status(200).json({
+        data: {
+            sessionId: session._id.toString(),
+            remainingLives: session.remainingLives,
+            caseTitle: caseData.title,
+            caseImage: caseData.image,
+            file: {
+                order: currentFile.order,
+                title: currentFile.title,
+                intro: currentFile.intro,
+                image: currentFile.image
+            },
+            enigma: {
+                order: currentEnigma.order,
+                code: currentEnigma.code,
+                title: currentEnigma.title,
+                question: currentEnigma.question,
+                content: currentEnigma.content,
+                image: currentEnigma.image
+            }
+        }
     });
 
 };
@@ -283,7 +305,11 @@ export const submitAnswer: RequestHandler<{id: string}, unknown, AnswerBody> = a
             currentFile: session.currentFile,
             currentEnigma: session.currentEnigma,
             status: session.status,
-            pointsEarned: session.pointsEarned
+            pointsEarned: session.pointsEarned,
+            explanation: currentEnigma.explanation,
+            completionMessage: session.status === "completed"
+                ? caseData.completionMessage
+                : undefined
         }
     });
 

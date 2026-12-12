@@ -4,7 +4,7 @@ import { CaseModel, type ICase } from "../models/case.model.ts";
 //CONSULTAS A MongoDB (mediante Mongoose) de los casos
 
 //Propiedades de los casos que mostraremos publicamente (para consultar el caso)
-const PUBLIC_CASE_FIELDS = "_id code order title description";
+const PUBLIC_CASE_FIELDS = "_id code order title description image";
 
 
 /**
@@ -40,14 +40,17 @@ export const getCaseByOrder = async (order: number) => {
  */
 export const getCaseForGameById = async (caseId: string) => {
     return CaseModel.findById(caseId).select(["title",
+                                            "image",
                                             "files.order",
                                             "files.title",
                                             "files.intro",
+                                            "files.image",
                                             "files.enigmas.order",
                                             "files.enigmas.code",
                                             "files.enigmas.title",
                                             "files.enigmas.question",
-                                            "files.enigmas.content"
+                                            "files.enigmas.content",
+                                            "files.enigmas.image"
     ].join(" ")); //join(" ") convierte el array en un string con los elementos separados por un espacio, que es lo que espera Mongoose
 
 };
@@ -78,7 +81,7 @@ export const createCase = async (data: ICase) => {
  * Modifica los datos de un caso existente.
  */
 export const updateCase = async ( id: string, data: Partial<ICase>) => { //Partial<ICase> permite modificar solo algunos campos del caso
-    //new: true hace que Mongoose devuelva el documento actualizado, no el anterior y unValidators: true activa las validaciones del esquema durante la actualización
+    //new: true hace que Mongoose devuelva el documento actualizado, no el anterior y runValidators: true activa las validaciones del esquema durante la actualización
     return CaseModel.findByIdAndUpdate( id, { $set: data }, { new: true, runValidators: true }).select("+files.enigmas.answer +files.enigmas.explanation");
 };
 
