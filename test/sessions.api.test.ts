@@ -8,14 +8,15 @@ import { Types } from "mongoose";
 
 import router from "../src/routes/router.ts";
 import { notFound, errorHandler } from "../src/middlewares/error.middleware.ts";
-import { getSessionById } from "../src/repositories/session.repository.ts";
+import { getSessionById, getSessionsByUserId } from "../src/repositories/session.repository.ts";
 import { SessionModel } from "../src/models/session.model.ts";
 import { env } from "../src/config/env.ts";
 
 // REPOSITORIO SIMULADO
 // Probamos las rutas y el controlador sin consultar MongoDB.
 vi.mock("../src/repositories/session.repository.ts", () => ({
-    getSessionById: vi.fn()
+    getSessionById: vi.fn(),
+    getSessionsByUserId: vi.fn()
 }));
 
 // DATOS DE PRUEBA
@@ -190,4 +191,34 @@ describe("GET /api/sessions/:id", () => {
         }
     });
 
+});
+
+// CONSULTAR TODAS MIS PARTIDAS
+describe("GET /api/sessions", () => {
+    it("devuelve 401 sin autenticación", async () => {
+        const response = await request(app).get("/api/sessions");
+        expect(response.status).toBe(401);
+        expect(getSessionsByUserId).not.toHaveBeenCalled();
+    });
+
+    it("devuelve un array vacío si el usuario no tiene partidas", async () => {
+        vi.mocked(getSessionsByUserId).mockResolvedValue([]);
+        const response = await request(app).get("/api/sessions")
+            .set("Cookie", `token=${createTestToken(ANA_ID)}`);
+        expect(response.status).toBe(200);
+        expect(response.body.data).toEqual([]);
+        expect(getSessionsByUserId).toHaveBeenCalledWith(ANA_ID);
+    });
+
+    it.each([ANA_ID, LUIS_ID])("consulta las partidas del usuario autenticado %s", async (userId) => {
+        const session = createTestSession(userId);
+        vi.mocked(getSessionsByUserId).mockResolvedValue([session]);
+        const response = await request(app).get("/api/sessions")
+            .set("Cookie", `token=${createTestToken(userId)}`);
+        expect(response.status).toBe(200);
+        expect(getSessionsByUserId).toHaveBeenCalledExactlyOnceWith(userId);
+        expect(response.body.data).toHaveLength(1);
+        expect(response.body.data[0].userId).toBe(userId);
+        expect(response.body.data[0]._id).toBe(SESSION_ID);
+    });
 });

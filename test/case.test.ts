@@ -51,6 +51,18 @@ describe("Modelo Case", () => {
         });
     });
 
+    it("acepta imágenes opcionales en los tres niveles", async () => {
+        const data = createValidCase();
+        data.image = "/images/cases/test.webp";
+        data.files[0]!.image = "/images/files/test.webp";
+        data.files[0]!.enigmas[0]!.image = "/images/enigmas/test.png";
+        const document = new CaseModel(data);
+        await expect(document.validate()).resolves.toBeUndefined();
+        expect(document.image).toBe(data.image);
+        expect(document.files[0]!.image).toBe(data.files[0]!.image);
+        expect(document.files[0]!.enigmas[0]!.image).toBe(data.files[0]!.enigmas[0]!.image);
+    });
+
     describe("Campos obligatorios del caso", () => {
         it.each([
             ["code", "El código del caso es obligatorio"],

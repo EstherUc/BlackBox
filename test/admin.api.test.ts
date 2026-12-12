@@ -138,6 +138,20 @@ describe("POST /api/admin/cases", () => {
         expect(createCase).toHaveBeenCalledWith(body);
     });
 
+    it("permite crear un caso con imágenes en los tres niveles", async () => {
+        const body = createCaseBody(7);
+        body.image = "/images/cases/test.webp";
+        body.files[0]!.image = "/images/files/test.webp";
+        body.files[0]!.enigmas[0]!.image = "/images/enigmas/test.png";
+        vi.mocked(getLastCase).mockResolvedValue(createCaseDocument(6));
+        vi.mocked(createCase).mockResolvedValue(new CaseModel(body));
+        const response = await request(app).post("/api/admin/cases")
+            .set("Cookie", `token=${createToken("admin")}`).send(body);
+        expect(response.status).toBe(201);
+        expect(createCase).toHaveBeenCalledWith(body);
+        expect(response.body.data.image).toBe(body.image);
+    });
+
     it("permite crear el primer caso si la base de datos está vacía", async () => {
         vi.mocked(getLastCase).mockResolvedValue(null);
         vi.mocked(createCase).mockResolvedValue(createCaseDocument(1));
@@ -227,6 +241,17 @@ describe("PATCH /api/admin/cases/:id", () => {
         expect(response.body.data.order).toBe(7);
         expect(updateCase).toHaveBeenCalledWith(CASE_ID, { title: "Título actualizado" });
         expect(hasSessionsForCase).not.toHaveBeenCalled();
+    });
+
+    it("permite actualizar la portada de un caso", async () => {
+        const image = "/images/cases/new.webp";
+        vi.mocked(getCaseById).mockResolvedValue(createCaseDocument());
+        vi.mocked(updateCase).mockResolvedValue(new CaseModel({ ...createCaseBody(), image }));
+        const response = await request(app).patch(`/api/admin/cases/${CASE_ID}`)
+            .set("Cookie", `token=${createToken("admin")}`).send({ image });
+        expect(response.status).toBe(200);
+        expect(updateCase).toHaveBeenCalledWith(CASE_ID, { image });
+        expect(response.body.data.image).toBe(image);
     });
 
     it("devuelve 400 si el identificador es inválido", async () => {
