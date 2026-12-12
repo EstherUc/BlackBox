@@ -3,112 +3,117 @@
     "code": "CASE_01",
     "order": 1,
     "title": "La señal sin remitente",
-    "description": "Un sistema apagado ha respondido a una llamada que nadie hizo. Hay que reconstruir el paquete, identificar su origen y localizar el registro.",
-    "completionMessage": "Se recuperó el archivo ARCHIVE-14. La señal no venía del exterior: la emitió NODE-C, que figuraba como desactivado. En el registro aparece un nombre que nadie reconoce: SOMBRA.",
+    "description": "Una llamada imposible ha provocado la respuesta de un terminal fuera de servicio. Reconstruye la transmisión, rastrea su origen y recupera el archivo que alguien intentó ocultar.",
+    "completionMessage": "Has recuperado el archivo original. La transmisión no fue un accidente: alguien utilizó las credenciales de Marcos Vidal y reactivó un nodo que llevaba meses fuera de servicio. El archivo contiene registros de una identidad desconocida que no figura en el directorio de personal, pero tiene acceso a información restringida. Su nombre aparece repetidamente entre los documentos recuperados: SOMBRA.",
     "files": [
       {
         "order": 1,
-        "title": "El paquete",
-        "intro": "Solo queda un fragmento del mensaje y un pequeño registro de conexiones.",
+        "title": "La llamada fantasma",
+        "intro": "Un terminal fuera de servicio respondió a una llamada interna. Examina las evidencias del puesto de comunicaciones y descubre quién estaba asignado a la transmisión.",
         "enigmas": [
           {
             "order": 1,
             "code": "C01-E01-P01",
-            "title": "El mensaje hexadecimal",
-            "question": "¿Qué palabra forma este mensaje si cada pareja hexadecimal representa un carácter ASCII?",
-            "content": "45 43 48 4F",
-            "answer": "ECHO",
-            "explanation": "45=E, 43=C, 48=H y 4F=O."
+            "title": "La extensión imposible",
+            "question": "¿Desde qué extensión se originó la llamada fantasma? Introduce únicamente el número.",
+            "content": "Examina las pruebas intervenidas en el puesto de comunicaciones. Una llamada provocó la respuesta de un terminal que figuraba como inactivo.",
+            "answer": "442",
+            "explanation": "El terminal BX-04 estaba fuera de servicio desde las 02:00. El reloj se detuvo a las 03:17. La única entrada que coincide con esa hora y ese destino procede de EXT-442. Anota también la hora del incidente: 03:17.",
+            "image": "/images/enigmas/case-01-file-01-enigma-01.png"
           },
           {
             "order": 2,
             "code": "C01-E01-P02",
-            "title": "El puerto engañoso",
-            "question": "La configuración construye el puerto de conexión usando JavaScript. ¿Qué imprime exactamente console.log?",
-            "content": "const base = \"808\";\nconst offset = 2;\nconsole.log(base + offset);",
-            "answer": "8082",
-            "explanation": "\"808\" es un string. Al sumarle 2 mediante + se concatenan los valores: \"8082\", no 810."
+            "title": "El mensaje interceptado",
+            "question": "¿Qué palabra contiene el mensaje interceptado?",
+            "content": "Se ha recuperado un fragmento de la transmisión. Cada pareja hexadecimal representa un carácter ASCII. Puedes consultar el manual de investigación.\n\nFORMATO: ASCII HEXADECIMAL\n45 43 48 4F",
+            "answer": "ECHO",
+            "explanation": "45=E, 43=C, 48=H y 4F=O. La palabra interceptada es ECHO."
           },
           {
             "order": 3,
             "code": "C01-E01-P03",
-            "title": "Identificador de acceso",
-            "question": "Escribe la clave de acceso usando la palabra del primer enigma y el puerto del segundo, unidos por un guion sin espacios.",
-            "content": "Formato: PALABRA-PUERTO",
-            "answer": "ECHO-8082",
-            "explanation": "Se combinan ECHO y 8082 con un guion."
+            "title": "La identidad del operador",
+            "question": "¿Qué operador tenía asignada la transmisión interceptada? Introduce su identificador completo.",
+            "content": "DIRECTORIO INTERNO DE PERSONAL\nCruza la extensión de origen y el alias interceptado en los enigmas anteriores.\n\nOPERADOR | IDENTIFICADOR | EXTENSIÓN | ALIAS\nAdrián Vega | OP-017 | 442 | NOVA\nElena Ruiz | OP-023 | 315 | ECHO\nMarcos Vidal | OP-031 | 442 | ECHO\nNora Salas | OP-042 | 208 | ATLAS\nDaniel Torres | OP-056 | 442 | ATLAS",
+            "answer": "OP-031",
+            "explanation": "Marcos Vidal es el único operador con la extensión 442 y el alias ECHO. Su ficha contiene una anomalía: lleva meses sin registrar actividad. ¿Quién está utilizando sus credenciales?"
           }
         ]
       },
       {
         "order": 2,
-        "title": "La procedencia",
-        "intro": "La clave permite leer los metadatos, pero el origen está parcialmente oculto.",
+        "title": "Rastreando la señal",
+        "intro": "Las credenciales de Marcos Vidal permiten acceder a los registros de la instalación. El operador lleva meses sin registrar actividad. Sigue la conexión física y localiza el verdadero origen de la señal.",
         "enigmas": [
           {
             "order": 1,
             "code": "C01-E02-P04",
-            "title": "Cabecera comprimida",
-            "question": "Esta cabecera está codificada en Base64. ¿Qué palabra contiene?",
-            "content": "Tk9ERQ==",
-            "answer": "NODE",
-            "explanation": "Tk9ERQ== se decodifica como NODE."
+            "title": "Entre conexiones",
+            "question": "¿En qué salida termina el cable de la extensión que originó la llamada fantasma? Introduce únicamente la letra.",
+            "content": "El panel de distribución ha sido manipulado. Recupera la extensión de origen de tus anotaciones y sigue su cable hasta una de las salidas. Los cables son independientes: los cruces no son empalmes.",
+            "answer": "E",
+            "explanation": "El cable de EXT-442 termina en la salida E. La conexión revela el sector desde el que se redirigió la transmisión.",
+            "image": "/images/enigmas/case-01-file-02-enigma-04.svg"
           },
           {
             "order": 2,
             "code": "C01-E02-P05",
-            "title": "Los relojes desincronizados",
-            "question": "Los relojes de los nodos no están sincronizados. Corrige sus desfases e identifica qué nodo envió primero un paquete. Contesta solo con la letra.",
-            "content": "NODE-A: 02:13:09 (reloj correcto)\nNODE-B: 02:13:07 (reloj adelantado 10 segundos)\nNODE-C: 02:13:01 (reloj atrasado 3 segundos)",
-            "answer": "B",
-            "explanation": "Horas reales: A 02:13:09; B 02:12:57; C 02:13:04. B transmitió primero."
+            "title": "El indicador averiado",
+            "question": "¿Cuál es el mayor número de tres cifras que puedes formar moviendo exactamente dos segmentos encendidos?",
+            "content": "El indicador de frecuencia muestra 508. Recoloca mentalmente dos segmentos encendidos, sin añadir ni eliminar piezas. Los tres dígitos resultantes deben ser válidos. Introduce únicamente el número.",
+            "answer": "999",
+            "explanation": "Traslada el segmento inferior izquierdo del 8 al superior derecho del 5. Después mueve el segmento inferior izquierdo del 0 a su posición central. Los tres dígitos pasan a ser 9.",
+            "image": "/images/enigmas/case-01-file-02-enigma-05.svg"
           },
           {
             "order": 3,
             "code": "C01-E02-P06",
-            "title": "Nombre de origen",
-            "question": "Combina la palabra de la cabecera con la letra del primer emisor siguiendo el formato PALABRA-LETRA.",
-            "content": "Ejemplo de formato: SERVER-A",
-            "answer": "NODE-B",
-            "explanation": "El primer resultado del expediente es NODE y el nodo emisor, una vez corregidos los relojes, es B."
+            "title": "El nodo desconocido",
+            "question": "¿Qué nodo oficialmente inactivo emitió la señal fantasma? Introduce únicamente su letra.",
+            "content": "Utiliza la hora del incidente y la frecuencia recuperada para identificar el nodo emisor.\n\nDISPOSITIVOS DEL SECTOR E\nNODO | ESTADO OFICIAL | FRECUENCIA\nNODE-A | Activo | 999\nNODE-B | Inactivo | 875\nNODE-C | Inactivo | 999\nNODE-D | Inactivo | 999\nNODE-E | Activo | 875\n\nREGISTRO DE TRANSMISIONES\n03:12:04  NODE-C  TX\n03:15:32  NODE-A  TX\n03:17:00  NODE-D  RX\n03:17:00  NODE-B  TX\n03:17:00  NODE-C  TX\n03:17:02  NODE-A  RX\n03:21:09  NODE-D  TX\n\nTX = emisión de datos; RX = recepción de datos.",
+            "answer": "C",
+            "explanation": "NODE-C y NODE-D estaban oficialmente inactivos y utilizaban la frecuencia 999. A las 03:17, NODE-D recibió datos (RX), mientras que NODE-C los emitió (TX). NODE-C es el único que cumple todas las condiciones."
           }
         ]
       },
       {
         "order": 3,
-        "title": "El archivo oculto",
-        "intro": "El origen está identificado. Falta averiguar dónde se guardó la prueba.",
+        "title": "El origen del misterio",
+        "intro": "NODE-C conduce al antiguo puesto de trabajo de Marcos Vidal. Alguien ha estado utilizando su terminal. Entre los objetos y archivos recuperados podría encontrarse la clave para acceder a la evidencia original.",
         "enigmas": [
           {
             "order": 1,
             "code": "C01-E03-P07",
-            "title": "El archivo recuperable",
-            "question": "Solo una petición ha recuperado bytes de un archivo, y no una respuesta vacía o una página de error. ¿Qué ruta fue? Responde con la barra inicial.",
-            "content": "GET /public\nStatus: 200 OK\nContent-Length: 0\n\nGET /archive\nStatus: 206 Partial Content\nContent-Length: 2048\n\nGET /admin\nStatus: 403 Forbidden\nContent-Length: 95",
-            "answer": "/ARCHIVE",
-            "explanation": "/public devolvió una respuesta vacía; /archive devolvió 2048 bytes con HTTP 206; /admin devolvió una página de error 403."
+            "title": "El escritorio abandonado",
+            "question": "¿Cuál es la contraseña que desbloquea el terminal de Marcos Vidal?",
+            "content": "Inspecciona los objetos del escritorio. Una nota personal podría revelar cómo se construyó la contraseña. El terminal requiere cuatro letras seguidas de cuatro dígitos en formato día y mes (DDMM), sin guiones ni espacios.",
+            "answer": "LUNA2310",
+            "explanation": "La fotografía identifica a su mascota como LUNA. La nota alude al día de su llegada y el calendario marca el 23 de octubre. La contraseña combina LUNA y 2310.",
+            "image": "/images/enigmas/case-01-file-03-enigma-07.png"
           },
           {
             "order": 2,
             "code": "C01-E03-P08",
-            "title": "Índice irregular",
-            "question": "Cada salto de bloque crece una unidad respecto al salto anterior. ¿Cuál es el siguiente índice?",
-            "content": "2, 3, 5, 8, 12, ?",
-            "answer": "17",
-            "explanation": "Los saltos son +1, +2, +3, +4 y +5. 12 + 5 = 17."
+            "title": "El archivo fragmentado",
+            "question": "¿Qué secuencia numérica contiene el archivo reconstruido? Introduce los seis dígitos sin espacios.",
+            "content": "Se han recuperado seis fragmentos desordenados. Empieza por INICIO y enlaza cada salida con la entrada del siguiente fragmento hasta llegar a FIN. Lee las cifras en el orden obtenido.\n\nFRAGMENTO | ENTRADA | CIFRA | SALIDA\nF-04 | K8 | 7 | M3\nF-01 | P2 | 1 | K8\nF-05 | R6 | 9 | FIN\nF-02 | INICIO | 3 | T4\nF-03 | T4 | 8 | P2\nF-06 | M3 | 2 | R6",
+            "answer": "381729",
+            "explanation": "El orden es F-02, F-03, F-01, F-04, F-06 y F-05. Las cifras de los fragmentos reconstruyen la secuencia 381729."
           },
           {
             "order": 3,
             "code": "C01-E03-P09",
-            "title": "Cierre del archivo",
-            "question": "Construye el identificador de archivo con el nombre de la ruta correcta (sin la barra) y el número del bloque siguiente, separados por un guion.",
-            "content": "Formato: RUTA-BLOQUE",
-            "answer": "ARCHIVE-17",
-            "explanation": "Se combina ARCHIVE con el siguiente índice, 17: ARCHIVE-17."
+            "title": "La última transmisión",
+            "question": "Introduce la firma completa de investigación separando las cuatro evidencias mediante guiones.",
+            "content": "VERIFICACIÓN DE EVIDENCIAS\nPara recuperar el archivo original, consulta tus anotaciones y reconstruye la firma en este orden:\n1. Extensión de origen (3 dígitos).\n2. Palabra interceptada (4 letras).\n3. Nodo emisor (solo la letra).\n4. Secuencia del archivo (6 dígitos).\n\nFORMATO: XXX-XXXX-X-XXXXXX",
+            "answer": "442-ECHO-C-381729",
+            "explanation": "La firma combina la extensión 442, el mensaje ECHO, el nodo C y la secuencia 381729. El archivo protegido se ha recuperado."
           }
         ]
       }
-    ]
+    ],
+    "image": "/images/cases/case-01.webp"
   },
   {
     "code": "CASE_02",

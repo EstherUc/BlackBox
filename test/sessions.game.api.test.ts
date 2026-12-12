@@ -55,16 +55,19 @@ function createCaseDocument(order = 1) {
         title: "Caso de prueba",
         description: "Descripción de prueba",
         completionMessage: "Enhorabuena",
+        image: "/images/cases/test.webp",
         files: Array.from({ length: 3 }, (_, fileIndex) => ({
             order: fileIndex + 1,
             title: `Expediente ${fileIndex + 1}`,
             intro: "Introducción del expediente",
+            image: "/images/files/test.webp",
             enigmas: Array.from({ length: 3 }, (_, enigmaIndex) => ({
                 order: enigmaIndex + 1,
                 code: `F${fileIndex + 1}_E${enigmaIndex + 1}`,
                 title: "Enigma de prueba",
                 question: "¿Qué palabra desbloquea el enigma?",
                 content: "Pista para el jugador",
+                image: "/images/enigmas/test.png",
                 answer: "CLAVE_SECRETA",
                 explanation: "EXPLICACION_SECRETA"
             }))
@@ -283,6 +286,11 @@ describe("GET /api/sessions/:id/enigma - Enigma actual", () => {
         expect(response.body.data.file.order).toBe(2);
         expect(response.body.data.enigma.order).toBe(3);
         expect(response.body.data.enigma.code).toBe("F2_E3");
+        expect(response.body.data.caseTitle).toBe("Caso de prueba");
+        expect(response.body.data.caseImage).toBe("/images/cases/test.webp");
+        expect(response.body.data.file.image).toBe("/images/files/test.webp");
+        expect(response.body.data.enigma.image).toBe("/images/enigmas/test.png");
+        expect(JSON.stringify(response.body)).not.toContain("Enhorabuena");
         expect(response.body.data.enigma.question).toBe("¿Qué palabra desbloquea el enigma?");
         expect(response.body.data).not.toHaveProperty("files");
         expect(response.body.data.enigma).not.toHaveProperty("answer");
@@ -413,6 +421,8 @@ describe("POST /api/sessions/:id/answer - Responder enigmas", () => {
         expect(response.body.data.currentEnigma).toBe(2);
         expect(response.body.data.remainingLives).toBe(6);
         expect(session.status).toBe("active");
+        expect(response.body.data.explanation).toBe("EXPLICACION_SECRETA");
+        expect(response.body.data).not.toHaveProperty("completionMessage");
     });
 
     it("al terminar un expediente avanza al primer enigma del siguiente", async () => {
@@ -444,6 +454,8 @@ describe("POST /api/sessions/:id/answer - Responder enigmas", () => {
         expect(response.body.data.correct).toBe(true);
         expect(response.body.data.status).toBe("completed");
         expect(response.body.data.pointsEarned).toBe(4);
+        expect(response.body.data.explanation).toBe("EXPLICACION_SECRETA");
+        expect(response.body.data.completionMessage).toBe("Enhorabuena");
         expect(session.finishedAt).toBeInstanceOf(Date);
         expect(saveSession).toHaveBeenCalledOnce();
     });

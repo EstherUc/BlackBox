@@ -4,7 +4,7 @@ paths:
       tags:
       - Casos
       summary: Listar casos disponibles
-      description: Devuelve los casos públicos ordenados por order. No incluye expedientes ni soluciones.
+      description: Devuelve los casos públicos ordenados por order. Incluye image si existe. No incluye expedientes ni soluciones.
       security: []
       responses:
         '200':
@@ -20,7 +20,7 @@ paths:
       tags:
       - Casos
       summary: Consultar la ficha pública de un caso
-      description: Devuelve _id, code, order, title y description. Las respuestas y explicaciones nunca se exponen aquí.
+      description: Devuelve _id, code, order, title, description e image si existe. Las respuestas y explicaciones nunca se exponen aquí.
       security: []
       parameters:
       - $ref: '#/components/parameters/CaseId'

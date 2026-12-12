@@ -61,6 +61,16 @@ export const getCompletedSession = async (userId: string, caseId: string) => {
 
 
 /**
+ * Obtiene todas las partidas de un usuario.
+ * Permite recuperar su progreso y el historial de investigaciones.
+ * Las partidas se ordenan de la más reciente a la más antigua.
+ */
+export const getSessionsByUserId = async (userId: string) => {
+    return SessionModel.find({ userId }).sort({ createdAt: -1 });
+};
+
+
+/**
  * Obtiene todas las partidas ordenadas de la más reciente a la más antigua.
  * Es para la administración de BLACKBOX.
  */

@@ -15,6 +15,7 @@ export interface IEnigma{
     content: string; //info que necesita el usuario para resolver. Como un trozo código, mensaje, etc
     answer: string;
     explanation: string;
+    image?: string;  //ruta de la imagen o evidencia visual del enigma
 }
 
 //un expediente (File) va EMBEBIDO dentro de una caso
@@ -23,6 +24,7 @@ export interface IFile{
     title: string;
     intro: string;
     enigmas: IEnigma[];
+    image?: string; //ruta de la imagen introductoria del expediente
 }
 
 
@@ -34,6 +36,7 @@ export interface ICase{
     description: string;
     completionMessage: string; //mesnaje al completar el caso
     files: IFile[];
+    image?: string; //ruta de la imagen de portada del caso
 }
 
 
@@ -50,7 +53,7 @@ const enigmaSchema = new Schema<IEnigma>({
         validate:{
             validator: Number.isInteger,
             message: "El orden del enigma debe ser un número entero"
-        }
+        },
     },
     code:{
         type: String,
@@ -88,6 +91,11 @@ const enigmaSchema = new Schema<IEnigma>({
         trim: true,
         maxlength: [4000, "La explicación no puede superar los 4000 caracteres"],
         select: false //No recuperamos la explicación por defecto
+    },
+        image: {
+        type: String,
+        trim: true,
+        maxlength: [500, "La ruta de la imagen no puede superar los 500 caracteres"]
     }
 });
 
@@ -122,6 +130,11 @@ const fileSchema = new Schema<IFile>({
             validator: (enigmas: IEnigma[]) => enigmas.length === 3,
             message: "Cada expediente debe contener exactamente 3 enigmas"
         }
+    },
+        image: {
+        type: String,
+        trim: true,
+        maxlength: [500, "La ruta de la imagen no puede superar los 500 caracteres"]
     }
 });
 
@@ -169,6 +182,11 @@ const caseSchema = new Schema<ICase>({
             validator: (files: IFile[]) => files.length === 3,
             message: "Cada caso debe contener exactamente 3 expedientes"
         }
+    },
+        image: {
+        type: String,
+        trim: true,
+        maxlength: [500, "La ruta de la imagen no puede superar los 500 caracteres"]
     }
 }, {
     timestamps: true,
