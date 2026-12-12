@@ -153,6 +153,10 @@ components:
     CaseSummary:
       type: object
       properties:
+        image:
+          type: string
+          description: Ruta opcional de la imagen del caso.
+          example: /images/cases/case-01.webp
         _id:
           type: string
           pattern: ^[0-9a-fA-F]{24}$
@@ -197,6 +201,10 @@ components:
     AdminEnigma:
       type: object
       properties:
+        image:
+          type: string
+          description: Ruta opcional de la imagen del enigma.
+          example: /images/enigmas/case-01-file-01-enigma-01.png
         order:
           type: integer
           minimum: 1
@@ -234,10 +242,14 @@ components:
       - content
       - answer
       - explanation
-      description: Enigma completo. answer y explanation solo se devuelven en rutas administrativas.
+      description: Enigma completo. answer no se devuelve al jugador; explanation también se devuelve al acertar el enigma.
     AdminFile:
       type: object
       properties:
+        image:
+          type: string
+          description: Ruta opcional de la imagen del expediente.
+          example: /images/files/file-01.webp
         order:
           type: integer
           minimum: 1
@@ -263,6 +275,10 @@ components:
     CreateCaseBody:
       type: object
       properties:
+        image:
+          type: string
+          description: Ruta opcional de la imagen del caso.
+          example: /images/cases/case-01.webp
         code:
           type: string
           maxLength: 30
@@ -302,6 +318,10 @@ components:
     UpdateCaseBody:
       type: object
       properties:
+        image:
+          type: string
+          description: Ruta opcional de la imagen del caso.
+          example: /images/cases/case-01.webp
         code:
           type: string
           maxLength: 30
@@ -330,6 +350,10 @@ components:
     AdminCase:
       type: object
       properties:
+        image:
+          type: string
+          description: Ruta opcional de la imagen del caso.
+          example: /images/cases/case-01.webp
         _id:
           type: string
           pattern: ^[0-9a-fA-F]{24}$
@@ -497,6 +521,10 @@ components:
         caseTitle:
           type: string
           example: Caso de ejemplo
+        caseImage:
+          type: string
+          description: Ruta opcional de la portada del caso.
+          example: /images/cases/case-01.webp
         file:
           type: object
           properties:
@@ -507,6 +535,10 @@ components:
               type: string
             intro:
               type: string
+            image:
+              type: string
+              description: Ruta opcional de la imagen del expediente.
+              example: /images/files/file-01.webp
           required:
           - order
           - title
@@ -525,6 +557,10 @@ components:
               type: string
             content:
               type: string
+            image:
+              type: string
+              description: Ruta opcional de la evidencia visual.
+              example: /images/enigmas/case-01-file-01-enigma-01.png
           required:
           - order
           - code
@@ -583,6 +619,12 @@ components:
           type: integer
           minimum: 0
           maximum: 6
+        explanation:
+          type: string
+          description: Explicación del enigma que se acaba de resolver.
+        completionMessage:
+          type: string
+          description: Mensaje narrativo final. Solo se incluye cuando status es completed.
       required:
       - correct
       - remainingLives
@@ -590,6 +632,7 @@ components:
       - currentEnigma
       - status
       - pointsEarned
+      - explanation
     AnswerIncorrect:
       type: object
       properties:

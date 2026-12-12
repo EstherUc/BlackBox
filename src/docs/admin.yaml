@@ -23,7 +23,7 @@ paths:
       tags:
       - Administración
       summary: Crear un caso completo
-      description: Exclusivo de administradores. El orden debe ser exactamente último caso + 1. Es obligatorio crear tres expedientes con tres enigmas ordenados en cada uno. Incluye answer y explanation. El ejemplo CASE_07 es temporal y solo sirve cuando el último caso existente es CASE_06.
+      description: Exclusivo de administradores. El orden debe ser exactamente último caso + 1. Es obligatorio crear tres expedientes con tres enigmas ordenados en cada uno. Incluye answer y explanation. Se pueden indicar rutas de imágenes opcionales en el caso, sus expedientes y sus enigmas. El ejemplo CASE_07 es temporal y solo sirve cuando el último caso existente es CASE_06.
       requestBody:
         required: true
         description: Caso completo con tres expedientes y nueve enigmas.
@@ -135,7 +135,7 @@ paths:
       tags:
       - Administración
       summary: Modificar un caso
-      description: Exclusivo de administradores. Permite code, title, description, completionMessage o files. Nunca se permite cambiar order. Si hay partidas asociadas, no se permite modificar code ni files. Para cambiar files se envían los tres expedientes completos. La respuesta incluye soluciones.
+      description: Exclusivo de administradores. Permite code, title, description, completionMessage, image o files. Nunca se permite cambiar order. Si hay partidas asociadas, no se permite modificar code ni files. Para cambiar files se envían los tres expedientes completos. La respuesta incluye soluciones.
       parameters:
       - $ref: '#/components/parameters/CaseId'
       requestBody:

@@ -1,5 +1,21 @@
 paths:
   /api/sessions:
+    get:
+      tags:
+      - Partidas
+      summary: Consultar mis partidas
+      description: Requiere autenticación. Devuelve todos los intentos del usuario autenticado, ordenados desde el más reciente. Si no tiene partidas, devuelve data como un array vacío.
+      responses:
+        '200':
+          description: Listado de partidas del usuario.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionsResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
     post:
       tags:
       - Partidas
@@ -59,7 +75,7 @@ paths:
       tags:
       - Partidas
       summary: Consultar el enigma actual
-      description: Solo se muestra el expediente y enigma actual de una partida activa, nunca answer ni explanation. Una partida terminada devuelve 409.
+      description: Solo se muestra el expediente y enigma actual de una partida activa, nunca answer ni explanation. Incluye el título del caso y las rutas de imágenes disponibles. Una partida terminada devuelve 409.
       parameters:
       - $ref: '#/components/parameters/SessionId'
       responses:
@@ -84,7 +100,7 @@ paths:
       tags:
       - Partidas
       summary: Responder al enigma actual
-      description: 'Compara la respuesta ignorando mayúsculas y espacios al inicio/final. Respuesta errónea: resta una vida y puede finalizar la partida como failed. Respuesta correcta: avanza al siguiente enigma, expediente o completa el caso. Solo el primer intento completado gana puntos.'
+      description: 'Compara la respuesta ignorando mayúsculas y espacios al inicio/final. Respuesta errónea: resta una vida y puede finalizar la partida como failed. Respuesta correcta: avanza al siguiente enigma, expediente o completa el caso. Devuelve explanation al acertar y completionMessage al completar el caso. Solo el primer intento completado gana puntos.'
       parameters:
       - $ref: '#/components/parameters/SessionId'
       requestBody:
