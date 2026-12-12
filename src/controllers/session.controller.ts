@@ -1,6 +1,14 @@
 import type { RequestHandler } from "express";
 import mongoose from "mongoose";
-import { getSessionById, getActiveSession, getLastSession, getCompletedSession, createSession, saveSession, getSessionsByUserId } from "../repositories/session.repository.ts";
+import { 
+    getSessionById, 
+    getActiveSession, 
+    getLastSession, 
+    getCompletedSession, 
+    createSession, 
+    saveSession, 
+    getSessionsByUserId 
+} from "../repositories/session.repository.ts";
 import { HttpError } from "../utils/HttpError.ts";
 import { getCaseById, getCaseByOrder, getCaseForGameById, getCaseWithAnswersById } from "../repositories/case.repository.ts";
 
