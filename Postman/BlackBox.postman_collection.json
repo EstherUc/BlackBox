@@ -408,7 +408,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"username\": \"laura\",\n  \"email\": \"laura@ejemplo.com\",\n  \"password\": \"Blackbox1234!\",\n  \"passwordRepeat\": \"Blackbox1234!\"\n}",
+							"raw": "{\n  \"username\": \"laura\",\n  \"email\": \"laura@blackbox.example\",\n  \"password\": \"Blackbox2026!\",\n  \"passwordRepeat\": \"Blackbox2026!\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -435,7 +435,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"email\": \"ana@blackbox.example\",\n  \"password\": \"Blackbox2026!\"\n}",
+							"raw": "{\n  \"email\": \"laura@blackbox.example\",\n  \"password\": \"Blackbox2026!\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -703,6 +703,23 @@
 								}
 							},
 							"response": []
+						},
+						{
+							"name": "Consultar mis partidas - No autorizado",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/sessions",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"sessions"
+									]
+								}
+							},
+							"response": []
 						}
 					]
 				},
@@ -731,7 +748,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"caseId\": \"6b075ee948d9ec4b16183fa8\"\n}",
+							"raw": "{\n    \"caseId\": \"6b1d84375c0a49b4cd7a9c4f\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -756,13 +773,13 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{baseUrl}}/sessions/6b075eea48d9ec4b16183fbf/enigma",
+							"raw": "{{baseUrl}}/sessions/6b1d84faf21f5ffc840649f6/enigma",
 							"host": [
 								"{{baseUrl}}"
 							],
 							"path": [
 								"sessions",
-								"6b075eea48d9ec4b16183fbf",
+								"6b1d84faf21f5ffc840649f6",
 								"enigma"
 							]
 						}
@@ -792,6 +809,23 @@
 								"sessions",
 								"6b0c355ef89ceb084dc6cac0",
 								"answer"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Consultar mis partidas",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/sessions",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"sessions"
 							]
 						}
 					},
