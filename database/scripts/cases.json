@@ -35,9 +35,10 @@
             "code": "C01-E01-P03",
             "title": "La identidad del operador",
             "question": "¿Qué operador tenía asignada la transmisión interceptada? Introduce su identificador completo.",
-            "content": "DIRECTORIO INTERNO DE PERSONAL\nCruza la extensión de origen y el alias interceptado en los enigmas anteriores.\n\nOPERADOR | IDENTIFICADOR | EXTENSIÓN | ALIAS\nAdrián Vega | OP-017 | 442 | NOVA\nElena Ruiz | OP-023 | 315 | ECHO\nMarcos Vidal | OP-031 | 442 | ECHO\nNora Salas | OP-042 | 208 | ATLAS\nDaniel Torres | OP-056 | 442 | ATLAS",
+            "content": "Consulta el directorio interno de personal. Cruza la extensión de origen y el alias interceptado en los enigmas anteriores.",
             "answer": "OP-031",
-            "explanation": "Marcos Vidal es el único operador con la extensión 442 y el alias ECHO. Su ficha contiene una anomalía: lleva meses sin registrar actividad. ¿Quién está utilizando sus credenciales?"
+            "explanation": "Marcos Vidal es el único operador con la extensión 442 y el alias ECHO. Su ficha contiene una anomalía: lleva meses sin registrar actividad. ¿Quién está utilizando sus credenciales?",
+            "image": "/images/enigmas/case-01-file-01-enigma-03.webp"
           }
         ]
       },
@@ -224,7 +225,8 @@
           }
         ]
       }
-    ]
+    ],
+    "image": "/images/cases/case-02.webp"
   },
   {
     "code": "CASE_03",
@@ -335,7 +337,8 @@
           }
         ]
       }
-    ]
+    ],
+    "image": "/images/cases/case-03.webp"
   },
   {
     "code": "CASE_04",
@@ -446,7 +449,8 @@
           }
         ]
       }
-    ]
+    ],
+    "image": "/images/cases/case-04.webp"
   },
   {
     "code": "CASE_05",
@@ -557,7 +561,8 @@
           }
         ]
       }
-    ]
+    ],
+    "image": "/images/cases/case-05.webp"
   },
   {
     "code": "CASE_06",
@@ -668,6 +673,7 @@
           }
         ]
       }
-    ]
+    ],
+    "image": "/images/cases/case-06.webp"
   }
 ]
