@@ -72,7 +72,7 @@
             "code": "C01-E02-P06",
             "title": "El nodo desconocido",
             "question": "¿Qué nodo oficialmente inactivo emitió la señal fantasma? Introduce únicamente su letra.",
-            "content": "Utiliza la hora del incidente y la frecuencia recuperada para identificar el nodo emisor.\n\nDISPOSITIVOS DEL SECTOR E\nNODO | ESTADO OFICIAL | FRECUENCIA\nNODE-A | Activo | 999\nNODE-B | Inactivo | 875\nNODE-C | Inactivo | 999\nNODE-D | Inactivo | 999\nNODE-E | Activo | 875\n\nREGISTRO DE TRANSMISIONES\n03:12:04  NODE-C  TX\n03:15:32  NODE-A  TX\n03:17:00  NODE-D  RX\n03:17:00  NODE-B  TX\n03:17:00  NODE-C  TX\n03:17:02  NODE-A  RX\n03:21:09  NODE-D  TX\n\nTX = emisión de datos; RX = recepción de datos.",
+            "content": "Utiliza la hora del incidente y la frecuencia recuperada para identificar el nodo emisor. Examina el registro de dispositivos y transmisiones.",
             "answer": "C",
             "explanation": "NODE-C y NODE-D estaban oficialmente inactivos y utilizaban la frecuencia 999. A las 03:17, NODE-D recibió datos (RX), mientras que NODE-C los emitió (TX). NODE-C es el único que cumple todas las condiciones.",
             "image": "/images/enigmas/case-01-file-02-enigma-06.webp"
@@ -99,7 +99,7 @@
             "code": "C01-E03-P08",
             "title": "El archivo fragmentado",
             "question": "¿Qué secuencia numérica contiene el archivo reconstruido? Introduce los seis dígitos sin espacios.",
-            "content": "Se han recuperado seis fragmentos desordenados. Empieza por INICIO y enlaza cada salida con la entrada del siguiente fragmento hasta llegar a FIN. Lee las cifras en el orden obtenido.\n\nFRAGMENTO | ENTRADA | CIFRA | SALIDA\nF-04 | K8 | 7 | M3\nF-01 | P2 | 1 | K8\nF-05 | R6 | 9 | FIN\nF-02 | INICIO | 3 | T4\nF-03 | T4 | 8 | P2\nF-06 | M3 | 2 | R6",
+            "content": "Se han recuperado seis fragmentos desordenados. Empieza por INICIO y enlaza cada salida con la entrada del siguiente fragmento hasta llegar a FIN. Lee las cifras en el orden obtenido.",
             "answer": "381729",
             "explanation": "El orden es F-02, F-03, F-01, F-04, F-06 y F-05. Las cifras de los fragmentos reconstruyen la secuencia 381729.",
             "image": "/images/enigmas/case-01-file-03-enigma-08.webp"
