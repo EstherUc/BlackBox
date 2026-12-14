@@ -138,7 +138,7 @@
             "content": "Se ha interceptado una comunicación asociada a SOMBRA. Junto al mensaje cifrado se ha recuperado una rueda César y una anotación manuscrita. Utiliza el alfabeto de 26 letras, sin Ñ.",
             "answer": "FANTASMA",
             "explanation": "Al retroceder tres posiciones en el alfabeto, IDQWDVPD se convierte en FANTASMA. Los registros vinculan esta cuenta desconocida con la actividad de SOMBRA.",
-            "image": "/images/enigmas/case-02-file-01-enigma-01.webp"
+            "image": "/images/enigmas/case-02-file-01-enigma-01.png"
           },
           {
             "order": 2,
@@ -296,7 +296,7 @@
             "content": "El mapa de almacenamiento ha perdido las posiciones de las cuatro unidades de respaldo. Hay una unidad en cada fila y en cada columna. Dos unidades no pueden tocarse, ni siquiera en diagonal. Las unidades solo pueden ocupar las casillas disponibles.",
             "answer": "B1-D2-A3-C4",
             "explanation": "La única distribución que respeta las restricciones y evita los sectores dañados corresponde a B1, D2, A3 y C4.",
-            "image": "/images/enigmas/case-03-file-02-enigma-04.webp"
+            "image": "/images/enigmas/case-03-file-02-enigma-04.png"
           },
           {
             "order": 2,
@@ -333,7 +333,7 @@
             "content": "La restauración de CENTINELA ha provocado un aumento de temperatura en el servidor. Es necesario activar el sistema auxiliar de refrigeración. Todos los depósitos están inicialmente vacíos. El líquido circula por gravedad y los conductos abiertos permiten evacuarlo tan rápido como entra. Observa detenidamente la altura de las conexiones y el estado de las tuberías.",
             "answer": "D",
             "explanation": "La válvula cerrada bloquea el paso hacia E. En el esquema, el líquido alcanza primero la salida abierta inferior del depósito de entrada y desciende por las cámaras de la derecha hasta el reactor D.",
-            "image": "/images/enigmas/case-03-file-03-enigma-07.webp"
+            "image": "/images/enigmas/case-03-file-03-enigma-07.png"
           },
           {
             "order": 2,
