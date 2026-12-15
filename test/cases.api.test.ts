@@ -24,7 +24,8 @@ function createTestCase(order: number) {
         code: `CASE_${String(order).padStart(2, "0")}`,
         order,
         title: `Caso de prueba ${order}`,
-        description: `Descripción pública del caso ${order}`
+        description: `Descripción pública del caso ${order}`,
+        image: `/images/cases/case-${order}.webp`
     });
 
     // Mongoose inicializa los arrays con [] por defecto.
@@ -80,6 +81,7 @@ describe("API de casos", () => {
             expect(response.status).toBe(200);
             expect(response.body.data).toHaveLength(2);
             expect(response.body.data[0].code).toBe("CASE_01");
+            expect(response.body.data[0].image).toBe("/images/cases/case-1.webp");
             expect(response.body.data[1].code).toBe("CASE_02");
             expect(getAllCases).toHaveBeenCalledOnce();
 
@@ -110,6 +112,7 @@ describe("API de casos", () => {
             expect(getCaseById).toHaveBeenCalledWith(id);
             expect(response.body.data._id).toBe(id);
             expect(response.body.data.code).toBe("CASE_03");
+            expect(response.body.data.image).toBe("/images/cases/case-3.webp");
             expectPublicCase(response.body.data);
         });
 

@@ -65,6 +65,10 @@ export const createAdminCase: RequestHandler<{}, unknown, ICase> = async (req, r
         throw new HttpError(400, "El caso debe tener 3 expedientes con 3 enigmas ordenados cada uno");
     }
 
+    if (req.body.image !== undefined && (typeof req.body.image !== "string" || req.body.image.trim() === "")) { //comprobamos la ruta de la imagen si se ha enviado.
+        throw new HttpError(400, "La ruta de la imagen debe ser una cadena no vacía");
+    }
+
     //Construimos los datos que permitimos guardar.
     const caseData: ICase = {
         code: req.body.code,
@@ -72,6 +76,7 @@ export const createAdminCase: RequestHandler<{}, unknown, ICase> = async (req, r
         title: req.body.title,
         description: req.body.description,
         completionMessage: req.body.completionMessage,
+        image: req.body.image,
         files: req.body.files
     };
 
@@ -110,10 +115,10 @@ export const updateAdminCase: RequestHandler< { id: string }, unknown, Partial<I
         throw new HttpError(400, "No se puede modificar el orden de un caso");
     }
 
-    const { code, title, description, completionMessage, files } = req.body;
+    const { code, title, description, completionMessage, image, files } = req.body;
 
-    //comprobamos los textos que se quieren modificar.
-    const texts = [code, title, description, completionMessage];
+    //comprobamos los textos y la ruta de la imagen que se quieren modificar
+    const texts = [code, title, description, completionMessage, image];
 
     //some devuelve true si al menos uno de los valores cumple la condición
     if (texts.some(value =>  value !== undefined && (typeof value !== "string" || value.trim() === ""))) {  //si es undefined es que no hemos enviado ese campo y si lo hemos enviado debe ser un string y no estar vacio
@@ -139,6 +144,7 @@ export const updateAdminCase: RequestHandler< { id: string }, unknown, Partial<I
     if (title !== undefined) changes.title = title;
     if (description !== undefined) changes.description = description;
     if (completionMessage !== undefined) changes.completionMessage = completionMessage;
+    if (image !== undefined) changes.image = image;
     if (files !== undefined) changes.files = files;
 
     if (Object.keys(changes).length === 0) {

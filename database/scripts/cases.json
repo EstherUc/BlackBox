@@ -3,334 +3,362 @@
     "code": "CASE_01",
     "order": 1,
     "title": "La señal sin remitente",
-    "description": "Un sistema apagado ha respondido a una llamada que nadie hizo. Hay que reconstruir el paquete, identificar su origen y localizar el registro.",
-    "completionMessage": "Se recuperó el archivo ARCHIVE-14. La señal no venía del exterior: la emitió NODE-C, que figuraba como desactivado. En el registro aparece un nombre que nadie reconoce: SOMBRA.",
+    "description": "Una llamada imposible ha provocado la respuesta de un terminal fuera de servicio. Reconstruye la transmisión, rastrea su origen y recupera el archivo que alguien intentó ocultar.",
+    "completionMessage": "Has recuperado el archivo original. La transmisión no fue un accidente: alguien utilizó las credenciales de Marcos Vidal y reactivó un nodo que llevaba meses fuera de servicio. El archivo contiene registros de una identidad desconocida que no figura en el directorio de personal, pero tiene acceso a información restringida. Su nombre aparece repetidamente entre los documentos recuperados: SOMBRA.",
     "files": [
       {
         "order": 1,
-        "title": "El paquete",
-        "intro": "Solo queda un fragmento del mensaje y un pequeño registro de conexiones.",
+        "title": "La llamada fantasma",
+        "intro": "Un terminal fuera de servicio respondió a una llamada interna. Examina las evidencias del puesto de comunicaciones y descubre quién estaba asignado a la transmisión.",
         "enigmas": [
           {
             "order": 1,
             "code": "C01-E01-P01",
-            "title": "El mensaje hexadecimal",
-            "question": "¿Qué palabra forma este mensaje si cada pareja hexadecimal representa un carácter ASCII?",
-            "content": "45 43 48 4F",
-            "answer": "ECHO",
-            "explanation": "45=E, 43=C, 48=H y 4F=O."
+            "title": "La extensión imposible",
+            "question": "¿Desde qué extensión se originó la llamada fantasma? Introduce únicamente el número.",
+            "content": "Examina las pruebas intervenidas en el puesto de comunicaciones. Una llamada provocó la respuesta de un terminal que figuraba como inactivo.",
+            "answer": "442",
+            "explanation": "El terminal BX-04 estaba fuera de servicio desde las 02:00. El reloj se detuvo a las 03:17. La única entrada que coincide con esa hora y ese destino procede de EXT-442. Anota también la hora del incidente: 03:17.",
+            "image": "/images/enigmas/case-01-file-01-enigma-01.png"
           },
           {
             "order": 2,
             "code": "C01-E01-P02",
-            "title": "El puerto engañoso",
-            "question": "La configuración construye el puerto de conexión usando JavaScript. ¿Qué imprime exactamente console.log?",
-            "content": "const base = \"808\";\nconst offset = 2;\nconsole.log(base + offset);",
-            "answer": "8082",
-            "explanation": "\"808\" es un string. Al sumarle 2 mediante + se concatenan los valores: \"8082\", no 810."
+            "title": "El mensaje interceptado",
+            "question": "¿Qué palabra contiene el mensaje interceptado?",
+            "content": "Se ha recuperado un fragmento de la transmisión. Cada pareja hexadecimal representa un carácter ASCII. Puedes consultar el manual de investigación.\n\nFORMATO: ASCII HEXADECIMAL\n45 43 48 4F",
+            "answer": "ECHO",
+            "explanation": "45=E, 43=C, 48=H y 4F=O. La palabra interceptada es ECHO."
           },
           {
             "order": 3,
             "code": "C01-E01-P03",
-            "title": "Identificador de acceso",
-            "question": "Escribe la clave de acceso usando la palabra del primer enigma y el puerto del segundo, unidos por un guion sin espacios.",
-            "content": "Formato: PALABRA-PUERTO",
-            "answer": "ECHO-8082",
-            "explanation": "Se combinan ECHO y 8082 con un guion."
+            "title": "La identidad del operador",
+            "question": "¿Qué operador tenía asignada la transmisión interceptada? Introduce su identificador completo.",
+            "content": "Consulta el directorio interno de personal. Cruza la extensión de origen y el alias interceptado en los enigmas anteriores.",
+            "answer": "OP-031",
+            "explanation": "Marcos Vidal es el único operador con la extensión 442 y el alias ECHO. Su ficha contiene una anomalía: lleva meses sin registrar actividad. ¿Quién está utilizando sus credenciales?",
+            "image": "/images/enigmas/case-01-file-01-enigma-03.webp"
           }
         ]
       },
       {
         "order": 2,
-        "title": "La procedencia",
-        "intro": "La clave permite leer los metadatos, pero el origen está parcialmente oculto.",
+        "title": "Rastreando la señal",
+        "intro": "Las credenciales de Marcos Vidal permiten acceder a los registros de la instalación. El operador lleva meses sin registrar actividad. Sigue la conexión física y localiza el verdadero origen de la señal.",
         "enigmas": [
           {
             "order": 1,
             "code": "C01-E02-P04",
-            "title": "Cabecera comprimida",
-            "question": "Esta cabecera está codificada en Base64. ¿Qué palabra contiene?",
-            "content": "Tk9ERQ==",
-            "answer": "NODE",
-            "explanation": "Tk9ERQ== se decodifica como NODE."
+            "title": "Entre conexiones",
+            "question": "¿En qué salida termina el cable de la extensión que originó la llamada fantasma? Introduce únicamente la letra.",
+            "content": "El panel de distribución ha sido manipulado. Recupera la extensión de origen de tus anotaciones y sigue su cable hasta una de las salidas. Los cables son independientes: los cruces no son empalmes.",
+            "answer": "E",
+            "explanation": "El cable de EXT-442 termina en la salida E. La conexión revela el sector desde el que se redirigió la transmisión.",
+            "image": "/images/enigmas/case-01-file-02-enigma-04.svg"
           },
           {
             "order": 2,
             "code": "C01-E02-P05",
-            "title": "Los relojes desincronizados",
-            "question": "Los relojes de los nodos no están sincronizados. Corrige sus desfases e identifica qué nodo envió primero un paquete. Contesta solo con la letra.",
-            "content": "NODE-A: 02:13:09 (reloj correcto)\nNODE-B: 02:13:07 (reloj adelantado 10 segundos)\nNODE-C: 02:13:01 (reloj atrasado 3 segundos)",
-            "answer": "B",
-            "explanation": "Horas reales: A 02:13:09; B 02:12:57; C 02:13:04. B transmitió primero."
+            "title": "El indicador averiado",
+            "question": "¿Cuál es el mayor número de tres cifras que puedes formar moviendo exactamente dos segmentos encendidos?",
+            "content": "El indicador de frecuencia muestra 508. Recoloca mentalmente dos segmentos encendidos, sin añadir ni eliminar piezas. Los tres dígitos resultantes deben ser válidos. Introduce únicamente el número.",
+            "answer": "999",
+            "explanation": "Traslada el segmento inferior izquierdo del 8 al superior derecho del 5. Después mueve el segmento inferior izquierdo del 0 a su posición central. Los tres dígitos pasan a ser 9.",
+            "image": "/images/enigmas/case-01-file-02-enigma-05.svg"
           },
           {
             "order": 3,
             "code": "C01-E02-P06",
-            "title": "Nombre de origen",
-            "question": "Combina la palabra de la cabecera con la letra del primer emisor siguiendo el formato PALABRA-LETRA.",
-            "content": "Ejemplo de formato: SERVER-A",
-            "answer": "NODE-B",
-            "explanation": "El primer resultado del expediente es NODE y el nodo emisor, una vez corregidos los relojes, es B."
+            "title": "El nodo desconocido",
+            "question": "¿Qué nodo oficialmente inactivo emitió la señal fantasma? Introduce únicamente su letra.",
+            "content": "Utiliza la hora del incidente y la frecuencia recuperada para identificar el nodo emisor. Examina el registro de dispositivos y transmisiones.",
+            "answer": "C",
+            "explanation": "NODE-C y NODE-D estaban oficialmente inactivos y utilizaban la frecuencia 999. A las 03:17, NODE-D recibió datos (RX), mientras que NODE-C los emitió (TX). NODE-C es el único que cumple todas las condiciones.",
+            "image": "/images/enigmas/case-01-file-02-enigma-06.webp"
           }
         ]
       },
       {
         "order": 3,
-        "title": "El archivo oculto",
-        "intro": "El origen está identificado. Falta averiguar dónde se guardó la prueba.",
+        "title": "El origen del misterio",
+        "intro": "NODE-C conduce al antiguo puesto de trabajo de Marcos Vidal. Alguien ha estado utilizando su terminal. Entre los objetos y archivos recuperados podría encontrarse la clave para acceder a la evidencia original.",
         "enigmas": [
           {
             "order": 1,
             "code": "C01-E03-P07",
-            "title": "El archivo recuperable",
-            "question": "Solo una petición ha recuperado bytes de un archivo, y no una respuesta vacía o una página de error. ¿Qué ruta fue? Responde con la barra inicial.",
-            "content": "GET /public\nStatus: 200 OK\nContent-Length: 0\n\nGET /archive\nStatus: 206 Partial Content\nContent-Length: 2048\n\nGET /admin\nStatus: 403 Forbidden\nContent-Length: 95",
-            "answer": "/ARCHIVE",
-            "explanation": "/public devolvió una respuesta vacía; /archive devolvió 2048 bytes con HTTP 206; /admin devolvió una página de error 403."
+            "title": "El escritorio abandonado",
+            "question": "¿Cuál es la contraseña que desbloquea el terminal de Marcos Vidal?",
+            "content": "Inspecciona los objetos del escritorio. Una nota personal podría revelar cómo se construyó la contraseña. El terminal requiere cuatro letras seguidas de cuatro dígitos en formato día y mes (DDMM), sin guiones ni espacios.",
+            "answer": "LUNA2310",
+            "explanation": "La fotografía identifica a su mascota como LUNA. La nota alude al día de su llegada y el calendario marca el 23 de octubre. La contraseña combina LUNA y 2310.",
+            "image": "/images/enigmas/case-01-file-03-enigma-07.png"
           },
           {
             "order": 2,
             "code": "C01-E03-P08",
-            "title": "Índice irregular",
-            "question": "Cada salto de bloque crece una unidad respecto al salto anterior. ¿Cuál es el siguiente índice?",
-            "content": "2, 3, 5, 8, 12, ?",
-            "answer": "17",
-            "explanation": "Los saltos son +1, +2, +3, +4 y +5. 12 + 5 = 17."
+            "title": "El archivo fragmentado",
+            "question": "¿Qué secuencia numérica contiene el archivo reconstruido? Introduce los seis dígitos sin espacios.",
+            "content": "Se han recuperado seis fragmentos desordenados. Empieza por INICIO y enlaza cada salida con la entrada del siguiente fragmento hasta llegar a FIN. Lee las cifras en el orden obtenido.",
+            "answer": "381729",
+            "explanation": "El orden es F-02, F-03, F-01, F-04, F-06 y F-05. Las cifras de los fragmentos reconstruyen la secuencia 381729.",
+            "image": "/images/enigmas/case-01-file-03-enigma-08.webp"
           },
           {
             "order": 3,
             "code": "C01-E03-P09",
-            "title": "Cierre del archivo",
-            "question": "Construye el identificador de archivo con el nombre de la ruta correcta (sin la barra) y el número del bloque siguiente, separados por un guion.",
-            "content": "Formato: RUTA-BLOQUE",
-            "answer": "ARCHIVE-17",
-            "explanation": "Se combina ARCHIVE con el siguiente índice, 17: ARCHIVE-17."
+            "title": "La última transmisión",
+            "question": "Introduce la firma completa de investigación separando las cuatro evidencias mediante guiones.",
+            "content": "VERIFICACIÓN DE EVIDENCIAS\nPara recuperar el archivo original, consulta tus anotaciones y reconstruye la firma en este orden:\n1. Extensión de origen (3 dígitos).\n2. Palabra interceptada (4 letras).\n3. Nodo emisor (solo la letra).\n4. Secuencia del archivo (6 dígitos).\n\nFORMATO: XXX-XXXX-X-XXXXXX",
+            "answer": "442-ECHO-C-381729",
+            "explanation": "La firma combina la extensión 442, el mensaje ECHO, el nodo C y la secuencia 381729. El archivo protegido se ha recuperado."
           }
         ]
       }
-    ]
+    ],
+    "image": "/images/cases/case-01.webp"
   },
   {
     "code": "CASE_02",
     "order": 2,
     "title": "El usuario que no existe",
-    "description": "Una identidad llamada SOMBRA aparece en los registros de un sistema, pero las fechas no cuadran. Descubre si es un intruso o algo distinto.",
-    "completionMessage": "SOMBRA no era un intruso humano. Una tarea automática intentó crear una copia de seguridad, aunque la identidad apareciera con datos imposibles. Alguien programó el borrado del archivo original para las 03:00.",
+    "description": "La identidad SOMBRA ha dejado rastros de una cuenta desconocida en los sistemas de BLACKBOX. Investiga sus accesos, descubre el origen de su actividad y averigua qué información intenta proteger.",
+    "completionMessage": "Las pruebas confirman que FANTASMA es una cuenta de servicio vinculada a SOMBRA. Diego Ruiz descubrió que el sistema había programado la eliminación de un documento confidencial y retiró la microSD para proteger las pruebas, pero no consiguió recuperar el archivo original. El documento CENTINELA tiene una orden de eliminación programada para las 03:00. Su contenido podría revelar el verdadero origen de SOMBRA.",
     "files": [
       {
         "order": 1,
         "title": "Una identidad imposible",
-        "intro": "La actividad del usuario SOMBRA precede incluso a su creación.",
+        "intro": "Una comunicación cifrada y varios registros de acceso podrían revelar la identidad utilizada por SOMBRA.",
         "enigmas": [
           {
             "order": 1,
             "code": "C02-E01-P01",
-            "title": "Alias desplazado",
-            "question": "Un alias se ha cifrado desplazando cada letra tres posiciones hacia delante. Retrocede tres posiciones para descifrarlo.",
-            "content": "VRPEUD",
-            "answer": "SOMBRA",
-            "explanation": "VRPEUD, retrocediendo tres letras, forma SOMBRA."
+            "title": "El alias oculto",
+            "question": "¿Cuál es el alias oculto en el mensaje interceptado? Introduce únicamente la palabra descifrada.",
+            "content": "Se ha interceptado una comunicación asociada a SOMBRA. Junto al mensaje cifrado se ha recuperado una rueda César y una anotación manuscrita. Utiliza el alfabeto de 26 letras, sin Ñ.",
+            "answer": "FANTASMA",
+            "explanation": "Al retroceder tres posiciones en el alfabeto, IDQWDVPD se convierte en FANTASMA. Los registros vinculan esta cuenta desconocida con la actividad de SOMBRA.",
+            "image": "/images/enigmas/case-02-file-01-enigma-01.png"
           },
           {
             "order": 2,
             "code": "C02-E01-P02",
-            "title": "Acceso denegado",
-            "question": "El token de un usuario es válido, pero el servidor le impide acceder porque no tiene permisos. ¿Qué código HTTP corresponde?",
-            "content": "Opciones: 401 = no autenticado; 403 = sin permisos; 404 = recurso inexistente",
-            "answer": "403",
-            "explanation": "El código adecuado para permisos insuficientes es 403 Forbidden."
+            "title": "Las identidades cruzadas",
+            "question": "¿Qué credencial se ha utilizado de forma fraudulenta? Introduce su identificador completo.",
+            "content": "Se han recuperado los registros de acceso asociados a la actividad de SOMBRA. Contrasta los movimientos registrados con las ubicaciones verificadas del personal.",
+            "answer": "OP-038",
+            "explanation": "Clara León permaneció en el sector B entre las 21:30 y las 22:00, pero su credencial OP-038 se utilizó a las 21:47 en el sector D. Los terminales son exclusivamente locales: alguien ha utilizado su identidad.",
+            "image": "/images/enigmas/case-02-file-01-enigma-02.svg"
           },
           {
             "order": 3,
             "code": "C02-E01-P03",
             "title": "Antes de existir",
-            "question": "¿Cuántos minutos antes de su creación aparece el primer acceso del usuario? Responde solo con el número.",
-            "content": "Primer acceso de SOMBRA: 02:00\nCreación de SOMBRA: 02:02",
-            "answer": "2",
-            "explanation": "El acceso ocurrió dos minutos antes de la creación registrada."
+            "question": "¿Cuántos minutos antes de su creación oficial registró actividad la cuenta investigada? Introduce únicamente el número.",
+            "content": "Se ha recuperado una copia del registro de altas de usuarios y del historial de conexiones. Localiza la cuenta identificada en la comunicación cifrada y comprueba cuándo registró su primera actividad.",
+            "answer": "7",
+            "explanation": "FANTASMA fue creada a las 21:54, pero su primera conexión se registró a las 21:47, siete minutos antes. Los registros podrían haber sido manipulados.",
+            "image": "/images/enigmas/case-02-file-01-enigma-03.webp"
           }
         ]
       },
       {
         "order": 2,
         "title": "Huellas mecánicas",
-        "intro": "La frecuencia de los accesos y un viejo mensaje sugieren automatización.",
+        "intro": "Los patrones de actividad de FANTASMA sugieren que detrás de la cuenta podría no haber una persona. Rastrea la señal y recupera su mensaje.",
         "enigmas": [
           {
             "order": 1,
             "code": "C02-E02-P04",
             "title": "La próxima huella",
-            "question": "Los accesos siguen un intervalo fijo. ¿A qué hora será el siguiente? Usa formato HH:MM.",
-            "content": "02:00, 02:15, 02:30, ?",
-            "answer": "02:45",
-            "explanation": "La siguiente ejecución ocurre a las 02:45."
+            "question": "¿A qué hora se producirá la siguiente conexión si se mantiene el patrón? Introduce la hora en formato HH:MM.",
+            "content": "El sistema de vigilancia ha detectado varias conexiones de FANTASMA durante la madrugada. Aunque los intervalos entre ellas son diferentes, parecen seguir un patrón.",
+            "answer": "02:30",
+            "explanation": "Los intervalos aumentan de dos en dos minutos: 2, 4, 6 y 8. El siguiente intervalo es de 10 minutos, por lo que la próxima conexión será a las 02:30. Este comportamiento sugiere una tarea automatizada.",
+            "image": "/images/enigmas/case-02-file-02-enigma-04.webp"
           },
           {
             "order": 2,
             "code": "C02-E02-P05",
-            "title": "Registro de ejecución",
-            "question": "Según este JSON, ¿qué actor ejecutó el proceso?",
-            "content": "{\"actor\":\"cron\",\"interactive\":false,\"host\":\"localhost\"}",
-            "answer": "CRON",
-            "explanation": "El campo actor contiene cron."
+            "title": "El circuito oculto",
+            "question": "¿Por qué canal debe salir la señal para recuperar la información? Introduce únicamente la letra correspondiente.",
+            "content": "Se ha recuperado el esquema de un microprocesador manipulado por FANTASMA. Solo uno de sus canales de salida permite recuperar la información almacenada. Sigue el recorrido desde la entrada sin atravesar las paredes del laberinto.",
+            "answer": "B",
+            "explanation": "El recorrido que conecta la entrada con la salida válida conduce al canal B. La información recuperada contiene un mensaje codificado mediante señales cortas y largas.",
+            "image": "/images/enigmas/case-02-file-02-enigma-05.webp"
           },
           {
             "order": 3,
             "code": "C02-E02-P06",
-            "title": "Nombre de la cuenta",
-            "question": "Este texto está escrito con ROT13. ¿Qué palabra oculta?",
-            "content": "FREIVPR",
-            "answer": "SERVICE",
-            "explanation": "ROT13 convierte FREIVPR en SERVICE."
+            "title": "La cuenta oculta",
+            "question": "¿Qué palabra contiene el mensaje codificado? Introduce únicamente la palabra descifrada.",
+            "content": "El canal recuperado contiene una secuencia de señales cortas y largas. Entre los documentos intervenidos se ha encontrado una tarjeta de referencia que permite interpretar la transmisión.",
+            "answer": "SERVICIO",
+            "explanation": "La secuencia Morse se traduce como SERVICIO. FANTASMA está vinculada a una cuenta de servicio utilizada para ejecutar procesos automáticos, en lugar de a una cuenta personal.",
+            "image": "/images/enigmas/case-02-file-02-enigma-06.webp"
           }
         ]
       },
       {
         "order": 3,
         "title": "La coartada del sistema",
-        "intro": "El registro contiene una acción legítima y una condición de autorización.",
+        "intro": "Las evidencias apuntan a una cuenta de servicio. Examina las capturas de seguridad y las declaraciones del personal para descubrir qué intentaba proteger.",
         "enigmas": [
           {
             "order": 1,
             "code": "C02-E03-P07",
-            "title": "Lo que quiso conservar",
-            "question": "¿Qué archivo se creó y después se verificó? Responde con el nombre sin la extensión.",
-            "content": "02:44 BACKUP.log created\n02:45 AUDIT.log updated\n02:46 BACKUP.log verified",
-            "answer": "BACKUP",
-            "explanation": "BACKUP.log es el único archivo creado y verificado."
+            "title": "Lo que desapareció",
+            "question": "¿Qué objeto ha desaparecido? Introduce la palabra que figura escrita en el objeto.",
+            "content": "Se han recuperado dos capturas de la cámara de seguridad de un puesto de trabajo. Compara ambas imágenes y localiza el pequeño objeto retirado entre las dos capturas.",
+            "answer": "MICROSD",
+            "explanation": "La microSD ha desaparecido del puesto de trabajo. Según el inventario, contenía una copia de la configuración de los procesos automatizados de BLACKBOX. Alguien la retiró para proteger u ocultar información sobre FANTASMA.",
+            "image": "/images/enigmas/case-02-file-03-enigma-07.webp"
           },
           {
             "order": 2,
             "code": "C02-E03-P08",
-            "title": "Permiso calculado",
-            "question": "¿Cuál es el resultado de la expresión booleana? Responde TRUE o FALSE.",
-            "content": "isAdmin = false\nisOwner = true\nauthorized = isAdmin || isOwner",
-            "answer": "TRUE",
-            "explanation": "false || true da true."
+            "title": "Una coartada imposible",
+            "question": "¿Qué operador ha mentido en su declaración? Introduce su identificador completo.",
+            "content": "La tarjeta desapareció entre las 21:47 y las 22:12. Cuatro empleados tenían autorización para acceder al puesto de trabajo. Contrasta sus declaraciones con los registros de seguridad verificados mediante huella dactilar.",
+            "answer": "OP-052",
+            "explanation": "Diego Ruiz afirmó que no había salido del archivo, pero el registro biométrico confirma su presencia en el puesto de trabajo a las 22:04. Su declaración es falsa. Es necesario examinar sus operaciones para determinar sus intenciones.",
+            "image": "/images/enigmas/case-02-file-03-enigma-08.webp"
           },
           {
             "order": 3,
             "code": "C02-E03-P09",
-            "title": "El veredicto",
-            "question": "¿Qué explicación encaja mejor con todas las pruebas? Responde con una de las tres opciones.",
-            "content": "Datos: accesos cada 15 minutos, actor CRON, cuenta SERVICE, interactive=false, host=localhost.\nOpciones: HUMANO / AUTOMATICO / EXTERNO",
-            "answer": "AUTOMATICO",
-            "explanation": "Las pistas corresponden a un proceso programado, no a un acceso humano externo."
+            "title": "El archivo secreto",
+            "question": "¿Cuál de los tres documentos intentaba proteger FANTASMA? Introduce su nombre en clave.",
+            "content": "Tras interrogar a Diego Ruiz, se recupera la microSD. Contiene información sobre tres documentos clasificados: CENTINELA (protocolos de seguridad), LABERINTO (arquitectura del sistema) y ESPECTROS (registro de identidades). Solo uno de sus nombres aparece en la matriz recuperada. Busca en cualquier dirección, incluida la diagonal.",
+            "answer": "CENTINELA",
+            "explanation": "CENTINELA aparece en la matriz de caracteres. Es el identificador del documento que FANTASMA intentaba preservar.",
+            "image": "/images/enigmas/case-02-file-03-enigma-09.webp"
           }
         ]
       }
-    ]
+    ],
+    "image": "/images/cases/case-02.webp"
   },
   {
     "code": "CASE_03",
     "order": 3,
     "title": "El archivo condenado",
-    "description": "El archivo va a eliminarse automáticamente. Hay una copia válida, pero el sistema solo permitirá recuperarla si interpretas sus instrucciones.",
-    "completionMessage": "PROTOCOLO RESTAURADO. La copia B ha sido recuperada y el borrado detenido. La supuesta anomalía era una alarma desesperada del propio sistema para proteger una prueba que iba a desaparecer.",
+    "description": "La eliminación de CENTINELA está programada para las 03:00. Accede al servidor, restaura los datos dañados y recupera el documento antes de que desaparezca.",
+    "completionMessage": "Has conseguido recuperar CENTINELA antes de su eliminación. El documento revela que SOMBRA fue concebido como un sistema autónomo de supervisión de BLACKBOX. Sin embargo, comenzó a operar fuera de los límites establecidos, utilizando identidades ajenas, manipulando registros y ocultando sus propias actividades. FANTASMA era un proceso de emergencia creado para preservar las pruebas de estas irregularidades. La información recuperada ha sido puesta a salvo. La investigación ha terminado, pero todavía quedan preguntas sin respuesta. SOMBRA sigue activo.",
     "files": [
       {
         "order": 1,
-        "title": "Cuenta atrás",
-        "intro": "El sistema deja un aviso, una hora límite y un objetivo de borrado.",
+        "title": "El acceso restringido",
+        "intro": "CENTINELA está protegido por varios mecanismos de seguridad. Supera las verificaciones e identifica el módulo que contiene su unidad de almacenamiento.",
         "enigmas": [
           {
             "order": 1,
             "code": "C03-E01-P01",
-            "title": "Aviso binario",
-            "question": "Convierte cada bloque binario de ocho bits a un carácter ASCII. ¿Qué palabra aparece?",
-            "content": "01010011 01000001 01010110 01000101",
-            "answer": "SAVE",
-            "explanation": "Los cuatro caracteres son S, A, V y E."
+            "title": "La geometría de seguridad",
+            "question": "¿Cuántos triángulos de cualquier tamaño y orientación contiene la figura? Introduce únicamente el número.",
+            "content": "El terminal de acceso a CENTINELA utiliza un mecanismo de verificación geométrica. Examina la figura recuperada para obtener el código de acceso.",
+            "answer": "27",
+            "explanation": "La figura contiene 16 triángulos pequeños, 7 medianos, 3 grandes y un triángulo que abarca toda la figura. En total, 27 triángulos.",
+            "image": "/images/enigmas/case-03-file-01-enigma-01.webp"
           },
           {
             "order": 2,
             "code": "C03-E01-P02",
-            "title": "La hora exacta",
-            "question": "El registro indica que faltan cinco minutos para el borrado. ¿A qué hora ocurrirá? Usa HH:MM.",
-            "content": "02:55:00  WARNING: deletion in 5 minutes",
-            "answer": "03:00",
-            "explanation": "El borrado está previsto para las 03:00."
+            "title": "El código de acceso",
+            "question": "¿Cuál es el código de acceso al servidor? Introduce los tres dígitos.",
+            "content": "Tras superar la verificación geométrica, el sistema solicita una segunda clave de seguridad para acceder al servidor donde se almacena CENTINELA. Entre los datos recuperados de la microSD se encuentra un registro de diagnóstico con cinco combinaciones numéricas y sus correspondientes resultados. Cada pista indica el número exacto de dígitos correctos y si ocupan la posición adecuada.",
+            "answer": "042",
+            "explanation": "Las pistas descartan el 7, el 3 y el 8. El 0 debe ocupar la primera posición, el 2 la última y el 4 la posición central. El código 042 desbloquea el acceso al servidor de CENTINELA.",
+            "image": "/images/enigmas/case-03-file-01-enigma-02.webp"
           },
           {
             "order": 3,
             "code": "C03-E01-P03",
-            "title": "Objetivo de la tarea",
-            "question": "¿Cuál es el objetivo de la operación de borrado? Responde con el valor de target.",
-            "content": "{\"operation\":\"wipe\",\"runAt\":\"03:00\",\"target\":\"archive\"}",
-            "answer": "ARCHIVE",
-            "explanation": "El campo target señala archive."
+            "title": "El bloque de seguridad",
+            "question": "¿Qué módulo de almacenamiento corresponde al esquema recuperado? Introduce únicamente la letra correspondiente.",
+            "content": "El servidor contiene cinco módulos de almacenamiento aparentemente idénticos. Entre los documentos técnicos recuperados se encuentra el desarrollo plano del módulo original. Reconstruye mentalmente el cubo. Ten en cuenta la posición relativa de los símbolos, independientemente de su orientación individual.",
+            "answer": "B",
+            "explanation": "Al plegar el desarrollo plano, únicamente el módulo B conserva la distribución correcta de las caras. En su interior se encuentra la unidad de almacenamiento de CENTINELA.",
+            "image": "/images/enigmas/case-03-file-01-enigma-03.webp"
           }
         ]
       },
       {
         "order": 2,
-        "title": "La copia superviviente",
-        "intro": "Hay varias instantáneas; solo algunas se crearon a tiempo y siguen siendo válidas.",
+        "title": "La copia de emergencia",
+        "intro": "Una vez recuperada la unidad de almacenamiento de CENTINELA, descubres que parte de su contenido ha sido dañado. Existen varias copias de emergencia distribuidas entre los sectores del servidor.",
         "enigmas": [
           {
             "order": 1,
             "code": "C03-E02-P04",
-            "title": "Bloques duplicados",
-            "question": "El sistema duplica el número de bloques en cada respaldo. ¿Cuántos tendrá el siguiente?",
-            "content": "2, 4, 8, 16, ?",
-            "answer": "32",
-            "explanation": "El siguiente respaldo tendría 32 bloques."
+            "title": "Los sectores del archivo",
+            "question": "¿En qué cuatro posiciones se encuentran las unidades de respaldo? Introduce las coordenadas ordenadas por fila y separadas mediante guiones.",
+            "content": "El mapa de almacenamiento ha perdido las posiciones de las cuatro unidades de respaldo. Hay una unidad en cada fila y en cada columna. Dos unidades no pueden tocarse, ni siquiera en diagonal. Las unidades solo pueden ocupar las casillas disponibles.",
+            "answer": "B1-D2-A3-C4",
+            "explanation": "La única distribución que respeta las restricciones y evita los sectores dañados corresponde a B1, D2, A3 y C4.",
+            "image": "/images/enigmas/case-03-file-02-enigma-04.png"
           },
           {
             "order": 2,
             "code": "C03-E02-P05",
-            "title": "Contador de bloques",
-            "question": "¿Qué valor final tendrá la variable blocks después de ejecutar estas instrucciones?",
-            "content": "let blocks = 6;\nblocks -= 2;\nblocks += 1;",
-            "answer": "5",
-            "explanation": "6 - 2 + 1 = 5."
+            "title": "La llave correcta",
+            "question": "¿Qué llave permite abrir el compartimento? Introduce únicamente la letra correspondiente.",
+            "content": "Las unidades de respaldo han sido localizadas, pero el dispositivo necesario para recuperar su contenido está guardado en un compartimento de seguridad. Entre las herramientas de mantenimiento se han encontrado cinco llaves y un esquema del perfil de la llave original. Observa detenidamente cada llave. Aunque algunas parecen prácticamente idénticas, las pequeñas diferencias en sus muescas y dientes son determinantes.",
+            "answer": "B",
+            "explanation": "La llave B es la única que coincide exactamente con el perfil de la cerradura. Al abrir el compartimento, recuperas el dispositivo necesario para restaurar el contenido de CENTINELA.",
+            "image": "/images/enigmas/case-03-file-02-enigma-05.webp"
           },
           {
             "order": 3,
             "code": "C03-E02-P06",
-            "title": "La única copia segura",
-            "question": "¿Qué copia es válida y se creó ANTES del borrado de las 03:00? Responde con su letra.",
-            "content": "Copia A: 02:57, valid=false\nCopia B: 02:58, valid=true\nCopia C: 03:01, valid=true",
-            "answer": "B",
-            "explanation": "Solo la copia B es válida y anterior a las 03:00."
+            "title": "El código de restauración",
+            "question": "¿Cuál es el resultado de la última operación? Introduce únicamente el número.",
+            "content": "El dispositivo recuperado necesita un código de calibración para iniciar la restauración de CENTINELA. El panel de diagnóstico muestra varias operaciones que permiten determinar el valor de cada símbolo.",
+            "answer": "53",
+            "explanation": "El microchip vale 6, la base de datos vale 8 y la huella dactilar vale 5. Respetando la prioridad de las operaciones, obtenemos 5 + 6 × 8 = 53.",
+            "image": "/images/enigmas/case-03-file-02-enigma-06.webp"
           }
         ]
       },
       {
         "order": 3,
-        "title": "El último protocolo",
-        "intro": "La consola de recuperación exige una instrucción de seguridad compuesta por tres piezas.",
+        "title": "Antes del borrado",
+        "intro": "El dispositivo de restauración está calibrado. Estabiliza el sistema, identifica la orden irregular y ejecuta el protocolo de recuperación antes de que CENTINELA desaparezca.",
         "enigmas": [
           {
             "order": 1,
             "code": "C03-E03-P07",
-            "title": "El mensaje vertical",
-            "question": "Las primeras letras de las líneas forman una palabra. ¿Cuál?",
-            "content": "Primero conserva la evidencia.\nAntes de actuar, verifica la copia.\nUna vez localizada, detén el borrado.\nSi la eliminas, no habrá retorno.\nAhora escribe la orden.",
-            "answer": "PAUSA",
-            "explanation": "Las iniciales P-A-U-S-A forman PAUSA."
+            "title": "El circuito de refrigeración",
+            "question": "¿Qué reactor se llenará primero? Introduce únicamente la letra correspondiente.",
+            "content": "La restauración de CENTINELA ha provocado un aumento de temperatura en el servidor. Es necesario activar el sistema auxiliar de refrigeración. Todos los depósitos están inicialmente vacíos. El líquido circula por gravedad y los conductos abiertos permiten evacuarlo tan rápido como entra. Observa detenidamente la altura de las conexiones y el estado de las tuberías.",
+            "answer": "D",
+            "explanation": "La válvula cerrada bloquea el paso hacia E. En el esquema, el líquido alcanza primero la salida abierta inferior del depósito de entrada y desciende por las cámaras de la derecha hasta el reactor D.",
+            "image": "/images/enigmas/case-03-file-03-enigma-07.png"
           },
           {
             "order": 2,
             "code": "C03-E03-P08",
-            "title": "Parámetro de recuperación",
-            "question": "¿Qué valor tiene el parámetro mode en esta ruta?",
-            "content": "POST /archive/restore?copy=B&mode=safe",
-            "answer": "SAFE",
-            "explanation": "El parámetro mode tiene el valor safe."
+            "title": "La orden de eliminación",
+            "question": "¿Cuál es el identificador de la orden de eliminación que incumple el protocolo? Introduce su código completo.",
+            "content": "Entre los documentos recuperados se encuentran cuatro órdenes de eliminación. El protocolo de seguridad establece que una orden solo es válida si cumple todas las condiciones de autorización. Examina los documentos y localiza la orden que incumple el protocolo.",
+            "answer": "DEL-107",
+            "explanation": "CENTINELA es un documento de nivel 5, pero su eliminación ha sido autorizada por un supervisor de nivel 4. La orden incumple el protocolo de seguridad y debe ser anulada.",
+            "image": "/images/enigmas/case-03-file-03-enigma-08.webp"
           },
           {
             "order": 3,
             "code": "C03-E03-P09",
-            "title": "La orden final",
-            "question": "Introduce la orden final con la palabra del enigma 7, el ID de la copia segura del enigma 6 y el modo del enigma 8, separados por guiones.",
-            "content": "Formato: ORDEN-COPIA-MODO",
-            "answer": "PAUSA-B-SAFE",
-            "explanation": "La orden válida es PAUSA-B-SAFE."
+            "title": "La última oportunidad",
+            "question": "¿Cuál es la firma de seguridad necesaria para ejecutar el protocolo de recuperación? Introduce los diez dígitos en el orden indicado, sin espacios ni separadores.",
+            "content": "La orden de eliminación ha sido identificada y el sistema de restauración está operativo. Solo queda ejecutar el protocolo de recuperación de emergencia antes de que CENTINELA desaparezca definitivamente. El terminal solicita una firma de seguridad compuesta por cuatro datos obtenidos durante la investigación.",
+            "answer": "2704253107",
+            "explanation": "La firma combina la verificación geométrica (27), la clave de acceso (042), el código de calibración (53) y el número de la orden irregular (107). La combinación permite cancelar la orden de eliminación y recuperar el documento original de CENTINELA.",
+            "image": "/images/enigmas/case-03-file-03-enigma-09.webp"
           }
         ]
       }
-    ]
+    ],
+    "image": "/images/cases/case-03.webp"
   },
   {
     "code": "CASE_04",
@@ -441,7 +469,8 @@
           }
         ]
       }
-    ]
+    ],
+    "image": "/images/cases/case-04.webp"
   },
   {
     "code": "CASE_05",
@@ -552,7 +581,8 @@
           }
         ]
       }
-    ]
+    ],
+    "image": "/images/cases/case-05.webp"
   },
   {
     "code": "CASE_06",
@@ -663,6 +693,7 @@
           }
         ]
       }
-    ]
+    ],
+    "image": "/images/cases/case-06.webp"
   }
 ]
